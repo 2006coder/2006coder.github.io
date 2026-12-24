@@ -94,7 +94,7 @@ export function Layout({ children }: { children: ReactNode }) {
             GitHub
           </Link>
           <Link href="https://www.linkedin.com/in/2006coder">LinkedIn</Link>
-          <p className="mt-2 mb-0">Bach Pham | Updated October 2026</p>
+          <p className="mt-2 mb-0">Bach Pham | Updated December 2026</p>
         </footer>
       </div>
     </div>

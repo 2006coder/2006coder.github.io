@@ -21,17 +21,22 @@ export function HomePage() {
       <p className="mb-5">
         <strong>Cumulative GPA: 3.98 / 4.00.</strong>
         <br/>
+        Fall 2026 GPA: 4.00 / 4.00
+        <br/>
         Computer Science | Honors Program
       </p>
-      <p className="mb-5">Selected completed classes, through spring 2026:</p>
+      <p className="mb-5">Selected completed classes, through fall 2026:</p>
       <ul className="mb-6 space-y-3 text-lg sm:text-2xl">
         {[
           ["Quantum Mechanics", "A"],
           ["Modern Physics", "A"],
           ["AI & Machine Learning", "A+"],
+          ["Image Classification with ML", "A+"],
           ["Algorithms", "A+"],
           ["Data Structures", "A+"],
           ["Principles of Computer Organization", "A+"],
+          ["Networks & Networking", "A"],
+          ["Differential Equations", "A+"],
           ["Linear Algebra", "A+"],
           ["Multivariate Calculus (Calc 3)", "A"],
         ].map(([course, grade]) => (
@@ -42,10 +47,6 @@ export function HomePage() {
           </li>
         ))}
       </ul>
-      <p className="mb-5">
-        Selected fall 2026 courses: Differential Equations, Image Classification with ML, Networks
-        &amp; Networking, and Principles of Chemistry.
-      </p>
     </section>
     <WorkPage />
     <section id="skills" className="pt-16">
