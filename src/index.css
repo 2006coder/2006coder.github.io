@@ -12,7 +12,8 @@
 @layer base {
   html {
     --nav-height: 4rem;
-    --header-height: calc(var(--nav-height) + env(safe-area-inset-top) + 1px);
+    --safe-top: env(safe-area-inset-top, 0px);
+    --header-height: calc(var(--nav-height) + var(--safe-top) + 1px);
     scroll-padding-top: var(--header-height);
   }
 
@@ -24,6 +25,16 @@
 
   body {
     -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: calc(-1 * var(--nav-height)) 0 auto;
+    height: calc(var(--nav-height) + var(--safe-top));
+    background: var(--color-zinc-50);
+    pointer-events: none;
+    z-index: 30;
   }
 
   h1, h2, h3, h4 {
@@ -52,6 +63,24 @@
 }
 
 @layer components {
+  .site-header {
+    padding-top: var(--safe-top);
+  }
+
+  .page-width {
+    --gutter: 7.5%;
+    width: calc(100% - 2 * (var(--gutter) + max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))));
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  @media (width >= 48rem) {
+    .page-width {
+      --gutter: 2.5rem;
+      max-width: 76.5rem;
+    }
+  }
+
   .hero {
     min-height: calc(100svh - var(--header-height));
     @apply grid grid-cols-1 content-center pt-[clamp(2.5rem,6svh,4rem)] pb-8 md:py-7 md:grid-cols-[1.1fr_1fr] md:gap-x-6 lg:gap-x-12;

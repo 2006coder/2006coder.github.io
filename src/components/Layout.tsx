@@ -10,16 +10,9 @@ const navigation = [
 
 export function Layout({ children, home }: { children: ReactNode; home: boolean }) {
   return (
-    <div className="min-h-screen pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] font-sans text-[clamp(1.0625rem,4.6vw,1.125rem)] leading-[1.6] text-zinc-800 md:text-2xl md:leading-[1.58]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-30 h-[env(safe-area-inset-top)] bg-paper"
-      />
-      <div className="mx-auto max-w-[calc(32rem+15%)] px-[7.5%] md:max-w-[1304px] md:px-10">
-        <header
-          ref={setupNavigation}
-          className="sticky top-0 z-20 border-b border-rule bg-paper pt-[env(safe-area-inset-top)] md:flex md:items-center md:justify-between"
-        >
+    <div className="min-h-screen pb-[env(safe-area-inset-bottom)] font-sans text-[clamp(1.0625rem,4.6vw,1.125rem)] leading-[1.6] text-zinc-800 md:text-2xl md:leading-[1.58]">
+      <header ref={setupNavigation} className="site-header sticky top-0 z-20 bg-paper">
+        <div className="page-width border-b border-rule md:flex md:items-center md:justify-between">
           <div className="flex min-h-[var(--nav-height)] items-center justify-between gap-4">
             <Link
               href="/"
@@ -49,7 +42,9 @@ export function Layout({ children, home }: { children: ReactNode; home: boolean 
             ))}
             <Link href="mailto:bachpham.edu@gmail.com">Email me</Link>
           </nav>
-        </header>
+        </div>
+      </header>
+      <div className="page-width">
         <main
           className={home ? undefined : "mx-auto max-w-[850px] pt-8 md:pt-16 [&_[id]]:scroll-mt-4"}
         >
