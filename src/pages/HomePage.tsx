@@ -9,8 +9,10 @@ export function HomePage() {
         Hello,<br/>I am Bach.
       </h1>
       <p className="leading-[1.7]">
-        3rd year Computer Science major<br/>
-        Physics minor, Math minor<br/>
+        I build machine learning systems for molecular modeling, medical imaging, and robotics.
+      </p>
+      <p className="mt-4 text-base sm:text-xl">
+        Computer Science | Physics and Mathematics minors<br/>
         Earlham College | Class of 2028
       </p>
       <Link href="/bach-pham-resume.pdf" newTab className="mt-6 py-2 font-bold">View my resume (PDF)</Link>
@@ -23,11 +25,15 @@ export function HomePage() {
         <br/>
         Fall 2026 GPA: 4.00 / 4.00
         <br/>
-        Computer Science | Honors Program
+        Computer Science | Honors Program<br/>
+        <Link href="/bach-pham-transcript.pdf" newTab className="mt-2 inline-block py-2 font-bold">
+          View my transcript (PDF)
+        </Link>
       </p>
-      <p className="mb-5">Selected completed classes, through fall 2026:</p>
+      <p className="mb-5">Selected coursework through Fall 2026</p>
       <ul className="mb-6 space-y-3 text-lg sm:text-2xl">
         {[
+          ["Principles of Chemistry", "A+"],
           ["Quantum Mechanics", "A"],
           ["Modern Physics", "A"],
           ["AI & Machine Learning", "A+"],

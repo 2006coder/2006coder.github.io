@@ -8,7 +8,7 @@ export function LancePage() {
   return (
     <>
       <Link href="/#work">Back</Link>
-      <h1 className={title}>LANCE: learning enzyme kinetics</h1>
+      <h1 className={title}>LANCE-7R: learning enzyme kinetics</h1>
       <p className={meta}>
         <strong className="bg-highlight px-1 text-rust">Bach Pham | First author</strong>
         <br/>
@@ -17,24 +17,26 @@ export function LancePage() {
         <br/>
         <strong className="bg-[#dce8cf] px-1 text-ink">Laboratory of Molecular and Thermodynamic Modeling</strong>
         <br/>
-        <strong className="bg-highlight px-1 text-rust">University of Maryland</strong> | Revising for journal submission | Not yet published
+        <strong className="bg-highlight px-1 text-rust">University of Maryland</strong> | Unpublished manuscript in revision
       </p>
       <p className="mb-5">
-        Enzyme measurements are sparse and depend on experimental conditions. LANCE
-        predicts <i>k</i>
-        <sub>cat</sub>, <i>K</i>
-        <sub>m</sub>, and <i>K</i>
-        <sub>i</sub> with one shared architecture and three prediction heads.
+        How fast can an enzyme catalyze a reaction, and how strongly can a molecule
+        inhibit it? I built <strong>LANCE-7R</strong> to predict turnover (<i>k</i><sub>cat</sub>),
+        the Michaelis constant (<i>K</i><sub>m</sub>), and the inhibition constant
+        (<i>K</i><sub>i</sub>) from a shared representation of proteins and molecules.
       </p>
       <p className="mb-5">
-        <strong>October 2026:</strong>{" "}
-        <strong className="bg-highlight px-1 text-rust">Professor Jeffery B. Klauda</strong>{" "}
-        and <strong className="bg-highlight px-1 text-rust">PhD student Kinjal Mondal</strong>{" "}
-        reviewed the manuscript and requested more ablation evidence. I am currently
-        running <strong>12 controlled ablation experiments on UMD's Zaratan HPC
-        cluster</strong> under energybio-eng. <strong>Results are pending.</strong>{" "}
-        <Link href="#ablation-study">See the study design --&gt;</Link>
+        On 1,193 held-out inhibition measurements, LANCE-7R reduced mean absolute
+        error by <strong className="bg-highlight px-1 text-rust">8.9%</strong> relative
+        to retrained CatPred. I then tested which training objectives contributed
+        to accuracy and how much the model relied on enzymes it had seen in other tasks.
       </p>
+      <nav aria-label="Research sections" className="mb-5 flex flex-wrap gap-x-5 gap-y-2 text-lg">
+        <Link href="#benchmark">Benchmark results</Link>
+        <Link href="#ablation-study">Loss ablation</Link>
+        <Link href="#audit">Training audit</Link>
+        <Link href="#delta">Delta experiments</Link>
+      </nav>
       <h2 className={heading}>One model, three predictions</h2>
       <figure className="my-7">
         <Link href={organization}>
@@ -42,6 +44,7 @@ export function LancePage() {
             src={organization}
             width="1600"
             height="583"
+            loading="lazy"
             alt="Architectural organization: CatPred trains three separate task models; LANCE-7R shares protein and molecule representations, latent actions, and three prediction heads."
           />
         </Link>
@@ -101,8 +104,7 @@ export function LancePage() {
         <strong>SIGReg-style regularization</strong> matches randomly projected
         representation distributions to a standard Gaussian to discourage collapse.
         A separate squared-cosine penalty discourages the two action vectors from
-        becoming copies. These objectives guide the representations; the pending
-        ablations test how much they contribute to prediction quality.
+        becoming copies.
       </p>
       <h2 className={heading}>Training the predictor</h2>
       <p className="mb-5">
@@ -156,7 +158,7 @@ export function LancePage() {
           upper band is the kcat memory correction.
         </figcaption>
       </figure>
-      <h2 className={heading}>LANCE-7R vs. CatPred</h2>
+      <h2 id="benchmark" className={heading}>LANCE-7R vs. CatPred</h2>
       <p className="mb-5">
         We retrained{" "}
         <Link newTab href="https://www.nature.com/articles/s41467-025-57215-9">CatPred</Link>{" "}
@@ -171,80 +173,115 @@ export function LancePage() {
         across all supplied Heldout and sequence-OOD cohorts.
       </p>
       <p className="mb-5">
-        On the 348-row turnover OOD99 cohort, <strong>R^2 improves from 0.323 to
-        0.395</strong> and MAE falls from 1.024 to 0.979. On 1,193 held-out
-        inhibition measurements, MAE falls from <strong>0.865 to 0.788</strong>.
-        These results measure the complete system; they do not establish how much of the
-        gain comes from either JEPA objective alone.
+        On the 348-row turnover OOD99 cohort, <strong>R² rose from 0.323 to
+        0.395</strong> and mean absolute error (MAE) fell from 1.024 to 0.979.
+        For inhibition, R² rose from 0.633 to 0.674 and MAE fell from 0.865 to
+        0.788. Predicting inhibition constants could help prioritize compounds for
+        experimental evaluation. Prospective screening remains untested.
       </p>
       <p className={meta}>
-        Heldout/OOD99 scores informed architecture development, so these are
-        development-benchmark comparisons rather than untouched confirmation.
-        Target-specific sequence OOD also does not rule out exposure through another
-        kinetic task in the shared model.
-      </p>
-      <h2 className={heading}>Connecting molecular prediction to drug discovery</h2>
-      <p className="mb-5">
-        <strong>Inhibition constants connect enzyme modeling to inhibitor evaluation.</strong>{" "}
-        LANCE predicts <i>K</i><sub>i</sub> alongside turnover and substrate kinetics
-        from enzyme and molecular features. This makes the work relevant to the
-        computational characterization of enzyme inhibitors in drug discovery.
-      </p>
-      <p className="mb-5">
-        On <strong>1,193 held-out inhibition measurements</strong>, the complete
-        system reduces log10 MAE by <strong className="bg-highlight px-1 text-rust">8.9%</strong>{" "}
-        relative to retrained CatPred, from 0.865 to 0.788, and raises R^2 from
-        <strong> 0.633 to 0.674</strong>. These are benchmark prediction results;
-        prospective compound screening and experimental validation remain future work.
+        I used Heldout and OOD99 scores during development. These comparisons
+        measure the complete systems on a development benchmark. The out-of-distribution
+        (OOD) cohorts exclude sequence clusters at the indicated identity threshold
+        for each task separately.
       </p>
       <ResultsTable />
       <p className={meta}>
         CatPred: mean of ten outer ensembles. LANCE-7R: one
-        selected ten-member ensemble. R^2 and MAE use log10 targets;
-        P1mag (within 10x) is the percentage with absolute log10 error below
+        selected ten-member ensemble. R² and MAE use log₁₀ targets;
+        P1mag (within 10x) is the percentage with absolute log₁₀ error below
         1. OOD labels are the supplied target-specific sequence-identity
         cohorts; Km and Ki have no supplied OOD20 rows. Counts summarize metric directions
         across nested cohorts, not statistical significance.
       </p>
       <section id="ablation-study">
-        <h2 className={heading}>Testing what drives the gains</h2>
+        <h2 className={heading}>Which objectives improved prediction?</h2>
         <p className="mb-5">
-          A stronger complete model does not tell us which objectives help. My new
-          study holds the <strong>architecture, parameter count, data protocol, and
-          training schedule fixed</strong> while changing only the loss coefficients.
-          Each condition uses two paired seeds and 150 epochs: <strong>12
-          backbone training runs</strong> in total, submitted through <strong>Slurm</strong>
-          {" "}on UMD's Zaratan HPC cluster.
-        </p>
-        <ol className="mb-5 list-decimal space-y-2 pl-6">
-          <li><strong>Kinetic supervision only:</strong> the full architecture with auxiliary losses disabled.</li>
-          <li><strong>Binding JEPA:</strong> kinetic supervision plus the binding objective family.</li>
-          <li><strong>Reaction JEPA:</strong> kinetic supervision plus the reaction objective family.</li>
-          <li><strong>Both JEPA branches:</strong> tests their combined contribution and interaction.</li>
-          <li><strong>Both branches + SIGReg:</strong> tests the representation regularizer.</li>
-          <li><strong>Full loss recipe:</strong> tests the remaining auxiliary objectives as a group.</li>
-        </ol>
-        <p className="mb-5">
-          I separated checkpoint selection, memory calibration, and final reporting
-          into <strong>three groups disjoint by pooled 99% sequence cluster</strong>.
-          Comparisons use the same report rows and paired seeds, with each kinetic
-          target reported separately. Released test and OOD labels are not loaded
-          by this study; the new report groups may still be sequence-similar to
-          training data.
+          For the manuscript revision, I trained four variants with the two JEPA
+          loss families switched on or off together and SIGReg switched on or off
+          independently. I averaged predictions across ten seeds per condition. All four variants
+          retained the binding and reaction pathways and the remaining auxiliary losses.
         </p>
         <p className="mb-5">
-          The full-loss checkpoints also support <strong>three memory comparisons</strong>:
-          no memory, a simple exact-label average, and learned retrieval. These reuse
-          the same backbones, exclude neighbors in the query's target-specific 99%
-          sequence cluster, and preserve the other two kinetic outputs.
+          With SIGReg active, removing both JEPA losses changed <strong>OOD40
+          backbone R²</strong> by different amounts across tasks.
+        </p>
+        <dl className="mb-5 divide-y divide-rule border-y border-rule tabular-nums">
+          {[
+            ["Turnover", "+0.0149"],
+            ["Michaelis constant", "−0.0191"],
+            ["Inhibition constant", "+0.0108"],
+          ].map(([target, change]) => (
+            <div key={target} className="flex justify-between gap-2 py-2">
+              <dt>{target}</dt>
+              <dd className="font-bold">{change}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mb-5">
+          Only the Michaelis constant benefited from retaining JEPA in this comparison.
+          These estimates isolate the combined training losses before retrieval.
+          Testing the contribution of each pathway requires a separate experiment.
+        </p>
+      </section>
+      <section id="audit">
+        <h2 className={heading}>When is an enzyme unseen?</h2>
+        <p className="mb-5">
+          An enzyme can be absent from turnover training yet appear in a binding
+          example. I audited <strong>ten backbone and ten retrieval runs</strong>
+          against the archive and confirmed that historical validation rows were
+          part of the training data. I treated those rows as diagnostics.
         </p>
         <p className="mb-5">
-          Local checks cover all six configurations, matching initial weights,
-          finite gradients, small end-to-end runs, retrieval exclusions, and Slurm
-          submission and resume behavior. These validate the implementation;
-          <strong> the full study has no results to report yet</strong>. Two seeds
-          provide an initial repeatability check. This study tests loss contributions,
-          not whether the learned representations are physical binding or catalytic states.
+          Holding the full model’s backbone fixed, I measured the change in
+          turnover R² after adding retrieval. Excluding 99% sequence clusters
+          from turnover training left <strong>348 records</strong> and a gain of
+          <strong> 0.0332</strong>. Extending the exclusion across all three tasks
+          left <strong>62 records</strong> and a gain of <strong>0.0020</strong>.
+        </p>
+        <p className="mb-5">
+          Both uncertainty intervals included zero. The stricter filter also
+          changed the cohort, so the comparison leaves the benefit for genuinely
+          unseen enzymes unresolved. I traced a separate OOD20 scoring discrepancy
+          to inconsistent cluster identifiers across the supplied split files.
+          The table uses the archived OOD20 split.
+        </p>
+      </section>
+      <section id="delta">
+        <h2 className={heading}>Can the model distinguish two enzymes that make the same product?</h2>
+        <p className="mb-5">
+          Two enzymes can catalyze the same reaction at different rates. When
+          their products coincide in a batch, the original reverse contrastive
+          loss penalizes differences in their product-match scores. I replayed
+          the first epoch across ten seeds and found that <strong>109,493 of
+          211,036 valid product draws</strong> shared a product with another row.
+        </p>
+        <p className="mb-5">
+          I implemented a <strong>duplicate-aware contrastive loss</strong> that
+          accepts every matching product and preserves the original cross-entropy
+          for unique products. I also introduced five epochs of JEPA pretraining
+          without kinetic labels. A separate development comparison interleaves
+          the same updates to isolate the effect of training order.
+        </p>
+        <p className="mb-5">
+          I measure how accurately the model predicts the difference in log₁₀
+          turnover between enzymes for the same recorded reaction. Each reaction
+          carries equal weight, so reactions with many measured enzymes cannot
+          dominate the score.
+        </p>
+        <h3 className="mb-4 text-2xl font-bold">Reproducibility on NCSA Delta</h3>
+        <p className="mb-5">
+          I rebuilt the frozen ESM++ cache for <strong>12,897 sequences</strong>
+          and resolved a BF16 discrepancy detected on an NVIDIA A40. All four
+          real-data checks passed. The full study pairs ten seeds across three
+          training configurations, each with 150 kinetic epochs and 20 retrieval epochs.
+        </p>
+        <p className={meta}>
+          <strong>December 25, 2026.</strong> The original and duplicate-aware
+          joint runs finished for seed zero. I verified checkpoint hashes and
+          matched batch draws and learning rates across all 150 kinetic epochs.
+          The JEPA-first run and four development runs were queued. The effect
+          on held-out accuracy remains open.
         </p>
       </section>
       <div className="my-7">

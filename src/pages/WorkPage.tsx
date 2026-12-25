@@ -17,9 +17,7 @@ export function WorkPage() {
             <Link href="/lance">LANCE-7R: enzyme kinetics prediction</Link>
           </h3>
           <p className="mb-7 text-[22px] leading-relaxed sm:text-2xl">
-            <strong className="bg-highlight px-1 text-rust">First author</strong>{" "}
-            | 2026 | <strong className="bg-highlight px-1 text-rust">Revising for journal submission</strong>{" "}
-            | Not yet published
+            I'm the <strong>first author</strong> and am revising this 2026 manuscript for journal submission.
           </p>
           <p className="mb-5">
             <strong className="bg-[#dce8cf] px-1 text-ink">Laboratory of Molecular and Thermodynamic Modeling</strong>
@@ -27,48 +25,38 @@ export function WorkPage() {
             at the <strong className="bg-highlight px-1 text-rust">University of Maryland</strong>
           </p>
           <p className="mb-5">
-            I developed a <strong>22.53M-parameter Python/PyTorch backbone</strong> that
-            combines frozen features from a <strong>600M-parameter ESM++ protein
-            language model</strong> with <strong>RDKit molecular graphs and a D-MPNN</strong>
-            {" "}(directed message-passing neural network). Trained with <strong>CUDA
-            BF16 mixed precision</strong>, it predicts <strong>3 kinetic parameters</strong>:
-            turnover, Michaelis, and inhibition constants.
-          </p>
-          <p className="mb-5">
-            <strong>Molecule-conditioned cross-attention</strong> and shared latent actions connect
-            <strong> two JEPA-style objectives for binding and reaction</strong>, with
-            <strong> contrastive losses and SIGReg-style regularization</strong>. A <strong>406-parameter
-            label-memory module</strong> uses sequence-cluster exclusion to selectively correct turnover predictions.
-            <strong> No reaction products are required at inference.</strong>
-          </p>
-          <p className="mb-5">
-            I began this work full-time in summer 2026 and continue this fall with
-            <strong className="bg-highlight px-1 text-rust">Professor Jeffery B. Klauda</strong>{" "}
-            and <strong className="bg-highlight px-1 text-rust">PhD student Kinjal Mondal</strong>.
+            I built a <strong>22.53M-parameter PyTorch model</strong> that predicts
+            enzyme turnover, Michaelis constants, and inhibition constants with
+            one shared backbone. Molecule-conditioned cross-attention connects frozen ESM++
+            protein embeddings with RDKit molecular graphs encoded by a directed
+            message-passing network.
           </p>
           <ul className="mb-6 list-disc space-y-4 pl-6">
-            <li>Outperformed retrained{" "}
-              <Link newTab href="https://www.nature.com/articles/s41467-025-57215-9">CatPred</Link>,
-              published in <strong>Nature Communications (2025)</strong>, in{" "}
-              <strong className="bg-highlight px-1 text-rust">18 of 18</strong>{" "}
-              Heldout/OOD99 metric point estimates and{" "}
-              <strong className="bg-highlight px-1 text-rust"> 41 of 48</strong>{" "}
-              across all supplied cohorts.</li>
-            <li>Turnover OOD99 <strong>R^2: 0.395 vs. CatPred's 0.323</strong>{" "}
-              on the same 348 rows.</li>
-            <li><strong>Drug-discovery relevance:</strong> predicting enzyme inhibition
-              constants connects this work to inhibitor evaluation. On <strong>1,193
-              held-out inhibition measurements</strong>, LANCE reduces log10 MAE from
-              0.865 to 0.788, an <strong className="bg-highlight px-1 text-rust">8.9% reduction</strong>{" "}
-              versus retrained CatPred.</li>
-            <li><strong>Currently running 12 controlled ablation experiments</strong>{" "}
-              via <strong>Slurm on UMD's Zaratan HPC cluster</strong> following
-              mentor feedback: <strong>6 loss configurations, 2 paired seeds, and
-              3 memory comparisons</strong>. These test which objectives and retrieval
-              choices contribute to the gains. <strong>Results are pending.</strong></li>
+            <li>
+              <strong>Benchmark performance.</strong> On 1,193 held-out inhibition
+              measurements, LANCE-7R reduced mean absolute error on the log₁₀ scale by{" "}
+              <strong className="bg-highlight px-1 text-rust">8.9%</strong> against retrained{" "}
+              <Link newTab href="https://www.nature.com/articles/s41467-025-57215-9">CatPred</Link>.
+              On 348 turnover measurements in the OOD99 cohort, R² rose from 0.323 to 0.395.
+            </li>
+            <li>
+              <strong>Experimental design.</strong> I ran a four-condition ablation and
+              audited 20 archived training runs. When I excluded enzyme clusters seen
+              in any of the three tasks, the estimated turnover R² gain from retrieval
+              shrank from 0.0332 to 0.0020. Both intervals included zero.
+            </li>
+            <li>
+              <strong>GPU systems.</strong> On NCSA Delta, I rebuilt the embedding
+              cache for 12,897 protein sequences, resolved a BF16 precision discrepancy,
+              and launched a controlled study of how training order affects predictions.
+            </li>
           </ul>
+          <p className="mb-5">
+            I began this research in summer 2026 with <strong>Professor Jeffery B. Klauda</strong>{" "}
+            and <strong>PhD student Kinjal Mondal</strong>.
+          </p>
           <p>
-            <Link href="/lance">More in-depth details</Link>
+            <Link href="/lance">LANCE-7R methods and benchmark results</Link>
           </p>
         </article>
         <article id="acl-publication" className="py-10 sm:py-12">

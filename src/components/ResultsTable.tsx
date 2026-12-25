@@ -7,7 +7,7 @@ export function ResultsTable() {
         Bold indicates the better point estimate. n is the number of evaluated rows.
       </p>
       {[
-        "R^2 | higher is better",
+        "R² | higher is better",
         "MAE | lower is better",
         "P1mag (%) | higher is better",
       ].map((label, index) => (
