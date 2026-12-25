@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="bank" fill="#1e3a8a">
+      <rect width="8" height="8" rx="1"/>
+      <rect x="12" width="8" height="8" rx="1"/>
+      <rect x="24" width="8" height="8" rx="1"/>
+    </g>
+    <g id="blade">
+      <g stroke="#1e3a8a" stroke-width="2.5">
+        <path d="M0 0-76-38v-28l76 38Z" fill="#bfdbfe"/>
+        <path d="M0 0 80-40v-28L0-28Z" fill="#eff6ff"/>
+        <path d="M0-28-76-66 4-106l76 38Z" fill="white"/>
+      </g>
+      <g transform="matrix(1 -.5 0 1 0 0)">
+        <path d="M8-22h64v16H8Z" fill="#1e40af"/>
+        <use href="#bank" x="13" y="-18"/>
+        <path d="M15-13h4m8 0h4m8 0h4" stroke="#93c5fd" stroke-width="2"/>
+        <circle cx="54" cy="-14" r="2.6" fill="white"/>
+        <circle cx="64" cy="-14" r="2.6" fill="#22d3ee"/>
+      </g>
+      <path transform="matrix(1 .5 0 1 0 0)" d="M-64-18v8m6-8v8m6-8v8m6-8v8m6-8v8m6-8v8" stroke="#2563eb" stroke-width="2.5"/>
+    </g>
+    <g id="rack">
+      <path d="M0 11-85-32-1-74 85-31Z" fill="#dbeafe"/>
+      <use href="#blade"/>
+      <use href="#blade" y="-32"/>
+      <use href="#blade" y="-64"/>
+    </g>
+    <path id="cable" d="M0 0v22q0 9 12 15l114 57q12 6 24 0l13-6q12-6 12-10"/>
+    <path id="uplink" d="M0 0v7q0 10 12 16l45 22q12 6 0 12l-85 43"/>
+  </defs>
+  <g stroke="#bfdbfe" stroke-width="2" stroke-dasharray="5 7">
+    <path d="m24 223 296-148 296 148M23 285l297 148 297-148"/>
+  </g>
+  <use href="#rack" x="320" y="226"/>
+  <use href="#blade" x="320" y="130"/>
+  <use href="#rack" x="111" y="302"/>
+  <use href="#rack" transform="translate(529 302) scale(-1 1)"/>
+  <g stroke-width="5">
+    <use href="#uplink" x="337" y="203" stroke="#2563eb"/>
+    <path d="M349 197v7q0 10 12 16l57 28q12 6 0 12l-85 43" stroke="#0891b2"/>
+    <path d="M140 274v8q0 11 12 17l120 60m228-85v8q0 11-12 17l-120 60" stroke="#0891b2"/>
+  </g>
+  <g stroke="#1e3a8a" stroke-width="2.5">
+    <path d="m324 407-102-51 94-47 102 51Z" fill="#dbeafe" stroke="none"/>
+    <path d="m334 394-111-55v-34l111 55Z" fill="#93c5fd"/>
+    <path d="m334 394 84-42v-34l-84 42Z" fill="#bfdbfe"/>
+    <path d="m334 360-111-55 84-42 111 55Z" fill="#eff6ff"/>
+  </g>
+  <path d="m286 299 23-12m-16 15 23-12m-16 16 23-12m-16 15 23-12m-16 16 23-12" stroke="#93c5fd" stroke-width="3"/>
+  <g transform="matrix(1 .5 0 1 235 320)">
+    <use href="#bank"/>
+    <use href="#bank" x="40"/>
+    <circle cx="83" cy="4" r="4" fill="#1e40af"/>
+    <path d="M0 15h7m17 0h7m21 0h7m6 0h6" stroke="#155e75" stroke-width="3"/>
+  </g>
+  <g transform="matrix(-1 .5 0 1 408 332)">
+    <use href="#bank"/>
+    <use href="#bank" x="36"/>
+  </g>
+  <g stroke="#1d4ed8" stroke-width="5">
+    <use href="#cable" x="128" y="280"/>
+    <path d="M512 280v28q0 9-12 15l-107 54q-12 6-24 0l-5-2q-12-6-12-11"/>
+  </g>
+</svg>

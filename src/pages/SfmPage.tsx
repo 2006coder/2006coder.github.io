@@ -4,6 +4,8 @@ import { Link } from "../components/Link";
 import plane from "../assets/robotics/epipolar-plane.svg";
 import line from "../assets/robotics/epipolar-line.svg";
 
+const subheading = "mt-10 mb-6 text-2xl font-medium leading-tight tracking-tight sm:text-3xl";
+
 function Equation({
   children,
   display = false,
@@ -15,7 +17,7 @@ function Equation({
   return display ? (
     <div
       tabIndex={0}
-      className="my-8 overflow-x-auto py-3 text-lg focus-visible:outline-2 focus-visible:outline-rust sm:text-xl [&_.katex-display]:m-0 [&_.katex-display]:text-left"
+      className="my-8 overflow-x-auto py-3 focus-visible:outline-2 focus-visible:outline-accent [&_.katex-display]:m-0 [&_.katex-display]:text-left"
       dangerouslySetInnerHTML={html}
     />
   ) : (
@@ -25,8 +27,8 @@ function Equation({
 
 export function SfmPage() {
   return (
-    <article className="[&_p]:mb-5">
-      <Link href="/#robotics">Back</Link>
+    <article className="[&_p]:mb-6">
+      <Link href="/#robotics">Back to robotics research</Link>
       <h1 className={title}>
         From 2D Images to 3D Worlds: The Linear Algebra of Structure from Motion
       </h1>
@@ -72,7 +74,7 @@ export function SfmPage() {
         ultra fast rendering of Gaussian Splatting): RadSplat
       </p>
       <p>The SfM pipeline generally consists of:</p>
-      <ol className="mb-5 ml-6 space-y-3 list-decimal">
+      <ol className="mb-6 ml-6 space-y-3 list-decimal">
         <li>Feature Matching (SIFT) and Outlier Rejection (RANSAC).</li>
         <li>
           <strong>
@@ -92,13 +94,13 @@ export function SfmPage() {
         Before we get to the Fundamental Matrix, we have to know what
         Epipolar geometry is.
       </p>
-      <h3 className="mt-7 mb-4 text-[28px] font-bold leading-tight sm:text-[32px]">The Coplanarity Constraint</h3>
+      <h3 className={subheading}>The Coplanarity Constraint</h3>
       <p>
         Consider a point <Equation>{String.raw`\bX`}</Equation> in 3D space
         viewed by two cameras centered at <Equation>{String.raw`\bC`}</Equation>{" "}
         and <Equation>{String.raw`\bC'`}</Equation>.
       </p>
-      <ul className="mb-5 ml-6 space-y-3 list-disc">
+      <ul className="mb-6 ml-6 space-y-3 list-disc">
         <li>
           Let <Equation>{String.raw`\bx`}</Equation> be the projection of{" "}
           <Equation>{String.raw`\bX`}</Equation> onto the first image.
@@ -141,7 +143,7 @@ export function SfmPage() {
         </div>
         <figcaption className={meta}>Figure 1: Epipolar Geometry</figcaption>
       </figure>
-      <h3 className="mt-7 mb-4 text-[28px] font-bold leading-tight sm:text-[32px]">Epipoles and Epipolar Lines</h3>
+      <h3 className={subheading}>Epipoles and Epipolar Lines</h3>
       <p>
         If we know a point <Equation>{String.raw`\bx`}</Equation> in the above
         image, we cannot determine its exact depth. However, the ray from{" "}
@@ -181,7 +183,7 @@ export function SfmPage() {
         below replaces one part of the notation. We follow one matched point,
         so we leave out the subscript <Equation>{String.raw`i`}</Equation> for now.
       </p>
-      <h3 className="mt-7 mb-4 text-[28px] font-bold leading-tight sm:text-[32px]">1. Connect the pixels to the three arrows</h3>
+      <h3 className={subheading}>Connect the pixels to the three arrows</h3>
       <p>
         <strong>A pixel point and a viewing ray are different things.</strong>{" "}
         <Equation>{String.raw`\bx = [x,y,1]^T`}</Equation> stores a location in the
@@ -214,7 +216,7 @@ export function SfmPage() {
         <Equation>{String.raw`\mathbf{t}`}</Equation> is the position of camera 1's
         center in this second frame. Camera 2's center is at the origin.
       </p>
-      <ul className="mb-5 ml-6 space-y-3 list-disc">
+      <ul className="mb-6 ml-6 space-y-3 list-disc">
         <li>
           <strong>First viewing ray:</strong>{" "}
           <Equation>{String.raw`\overrightarrow{\bC\bx}`}</Equation> has direction{" "}
@@ -256,7 +258,7 @@ export function SfmPage() {
         the translation and first ray. This is still the original coplanarity condition.
       </p>
       <details className="my-8">
-        <summary className="cursor-pointer font-bold">Check this using the rotation and translation equation</summary>
+        <summary className="cursor-pointer font-medium text-accent">Check this using the rotation and translation equation</summary>
         <p className="mt-4">
           Let <Equation>{String.raw`\bX`}</Equation> and{" "}
           <Equation>{String.raw`\bX'`}</Equation> be the coordinates of the same
@@ -278,7 +280,7 @@ export function SfmPage() {
           the triple-product equation requires.
         </p>
       </details>
-      <h3 className="mt-7 mb-4 text-[28px] font-bold leading-tight sm:text-[32px]">2. Group the camera motion into E</h3>
+      <h3 className={subheading}>Group the camera motion into E</h3>
       <p>
         The next change is just algebra: replace the cross product with a matrix
         multiplication. For <Equation>{String.raw`\mathbf{t}=[t_1,t_2,t_3]^T`}</Equation>,
@@ -309,7 +311,7 @@ t_3 & 0 & -t_1 \\
         This is the <strong>essential matrix</strong>. It contains the rotation
         and translation, and it acts on the normalized ray coordinates.
       </p>
-      <h3 className="mt-7 mb-4 text-[28px] font-bold leading-tight sm:text-[32px]">3. Include the pixel conversion in F</h3>
+      <h3 className={subheading}>Include the pixel conversion in F</h3>
       <p>
         We started with pixel matches, so put{" "}
         <Equation>{String.raw`\hat{\bx}=K^{-1}\bx`}</Equation> and{" "}
@@ -335,7 +337,7 @@ t_3 & 0 & -t_1 \\
         three arrows in 3D. The last equation uses two pixel points. Both say
         that the viewing rays and the baseline lie in one plane.
       </p>
-      <ul className="mb-5 ml-6 space-y-3 list-disc">
+      <ul className="mb-6 ml-6 space-y-3 list-disc">
         <li>
           <Equation>{String.raw`E=[\mathbf{t}]_\times R`}</Equation> groups the
           camera motion and works with normalized coordinates.
@@ -345,7 +347,7 @@ t_3 & 0 & -t_1 \\
           pixel conversions, so it works directly with pixel coordinates.
         </li>
       </ul>
-      <h3 className="mt-7 mb-4 text-[28px] font-bold leading-tight sm:text-[32px]">Where does the epipolar line fit?</h3>
+      <h3 className={subheading}>Where does the epipolar line fit?</h3>
       <p>
         Look at the final equation in two steps. First compute{" "}
         <Equation>{String.raw`F\bx`}</Equation>. Its three entries are the
@@ -363,7 +365,7 @@ t_3 & 0 & -t_1 \\
         first knowing the motion or calibration. The next section turns each
         match into one equation in those nine unknown entries.
       </p>
-      <h3 className="mt-7 mb-4 text-[28px] font-bold leading-tight sm:text-[32px]">
+      <h3 className={subheading}>
         Deriving the System of Equations (
         <Equation>{String.raw`A\mathbf{f}=0`}</Equation>)
       </h3>
@@ -417,7 +419,7 @@ x_i x'_i f_{11} + x_i y'_i f_{21} + x_i f_{31} \\
       <Equation display>{String.raw`\mathbf{a}_i^T =
 \begin{bmatrix} x_i x'_i & x_i y'_i & x_i & y_i x'_i & y_i y'_i & y_i & x'_i & y'_i & 1 \end{bmatrix}`}</Equation>
       <details className="my-8">
-        <summary className="cursor-pointer font-bold">Check the multiplication with numbers</summary>
+        <summary className="cursor-pointer font-medium text-accent">Check the multiplication with numbers</summary>
         <p className="mt-4">
           Take the following matrix and points. This is an arithmetic check;
           the points were not chosen to satisfy the epipolar constraint.
@@ -494,14 +496,14 @@ x_m x'_m & x_m y'_m & x_m & y_m x'_m & y_m y'_m & y_m & x'_m & y'_m & 1
         <Equation>{String.raw`A`}</Equation> for the proof. This leaves the error
         norm unchanged and makes the ninth, zero singular value explicit.
       </p>
-      <h3 className="mt-7 mb-4 text-[28px] font-bold leading-tight sm:text-[32px]">Understand SVD geometrically</h3>
+      <h3 className={subheading}>Understand SVD geometrically</h3>
       <p>
         We have already known that{" "}
         <Equation>{String.raw`A = U \Sigma V^T`}</Equation>. Geometrically,
         multiplying a vector <Equation>{String.raw`\mathbf{x}`}</Equation> by{" "}
         <Equation>{String.raw`A`}</Equation> happens in three steps:
       </p>
-      <ol className="mb-5 ml-6 space-y-3 list-decimal">
+      <ol className="mb-6 ml-6 space-y-3 list-decimal">
         <li>
           <strong>
             Rotate (<Equation>{String.raw`V^T`}</Equation>
@@ -537,7 +539,7 @@ x_m x'_m & x_m y'_m & x_m & y_m x'_m & y_m y'_m & y_m & x'_m & y'_m & 1
         We want the final result <Equation>{String.raw`A\mathbf{x}`}</Equation>{" "}
         to be as small as possible.
       </p>
-      <h3 className="mt-7 mb-4 text-[28px] font-bold leading-tight sm:text-[32px]">Proof</h3>
+      <h3 className={subheading}>Proof</h3>
       <p>
         <strong>
           Step 1: Ignore the Final Rotation (
@@ -613,7 +615,7 @@ x_m x'_m & x_m y'_m & x_m & y_m x'_m & y_m y'_m & y_m & x'_m & y'_m & 1
         To get the smallest total sum, we should put all of our weight into
         the term multiplied by the smallest number.
       </p>
-      <ul className="mb-5 ml-6 space-y-3 list-disc">
+      <ul className="mb-6 ml-6 space-y-3 list-disc">
         <li>
           If we choose <Equation>{String.raw`y_1=1`}</Equation>, the result is{" "}
           <Equation>{String.raw`\sigma_1^2`}</Equation> (The Maximum).
@@ -664,7 +666,7 @@ x_m x'_m & x_m y'_m & x_m & y_m x'_m & y_m y'_m & y_m & x'_m & y'_m & 1
         <Equation>{String.raw`3 \times 3`}</Equation> matrix{" "}
         <Equation>{String.raw`F`}</Equation>. However, we have one problem.
       </p>
-      <h3 className="mt-7 mb-4 text-[28px] font-bold leading-tight sm:text-[32px]">The Rank 2 Constraint</h3>
+      <h3 className={subheading}>The Rank 2 Constraint</h3>
       <p>
         Return to the formula we derived from rotation and translation:
       </p>
@@ -694,14 +696,14 @@ x_m x'_m & x_m y'_m & x_m & y_m x'_m & y_m y'_m & y_m & x'_m & y'_m & 1
         satisfy the strict geometry (the epipolar lines won't intersect
         perfectly at one point).
       </p>
-      <h3 className="mt-7 mb-4 text-[28px] font-bold leading-tight sm:text-[32px]">The Eckart-Young-Mirsky Theorem</h3>
+      <h3 className={subheading}>The Eckart-Young-Mirsky Theorem</h3>
       <p>
         We need to find a new matrix <Equation>{String.raw`F'`}</Equation> that
         is Rank 2 but is as close as possible to our calculated{" "}
         <Equation>{String.raw`F`}</Equation>. The Eckart-Young-Mirsky theorem
         tells us exactly how to do this:
       </p>
-      <ol className="mb-5 ml-6 space-y-3 list-decimal">
+      <ol className="mb-6 ml-6 space-y-3 list-decimal">
         <li>
           <strong>Decompose:</strong> Take the SVD of our noisy matrix{" "}
           <Equation>{String.raw`F`}</Equation>:{" "}
@@ -756,13 +758,12 @@ x_m x'_m & x_m y'_m & x_m & y_m x'_m & y_m y'_m & y_m & x'_m & y'_m & 1
       <h2 className={heading}>References</h2>
       <p>
         [1] University of Maryland. (2022).{" "}
-        <em>CMSC733 Project 3: Build your own SfM!</em> Retrieved from{" "}
-        <Link className="break-all" href="https://cmsc733.github.io/2022/proj/p3/">
-          https://cmsc733.github.io/2022/proj/p3/
+        <Link href="https://cmsc733.github.io/2022/proj/p3/">
+          CMSC733 Project 3: Build your own SfM!
         </Link>
       </p>
-      <div className="my-7">
-        <Link href="/#robotics">Back</Link>
+      <div className="my-9">
+        <Link href="/#robotics">Back to robotics research</Link>
       </div>
     </article>
   );

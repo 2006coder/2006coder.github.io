@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 248" fill="oklch(27.4% .006 286.033)" font-family="system-ui,sans-serif" font-size="22" font-weight="500">
+  <text x="286" y="24" text-anchor="middle">Molecular queries × protein residues</text>
+  <path stroke="oklch(55.2% .016 285.938)" stroke-width="2" fill="none" d="M72 40H61V161H72M500 40H511V161H500"/>
+  <text x="9" y="66">Q₁</text>
+  <text x="9" y="94">Q₂</text>
+  <text x="9" y="122">Q₃</text>
+  <text x="9" y="150">Q₄</text>
+  <g stroke-width="25" stroke-dasharray="21 3">
+    <path stroke="oklch(94.1% 0.03 12.58)" d="M71 58.5h429 M71 86.5h429 M71 114.5h429 M71 142.5h429"/>
+    <path stroke="oklch(89.2% 0.058 10.001)" d="M95 58.5h21M143 58.5h21M335 58.5h21M455 58.5h21 M119 86.5h21M191 86.5h21M311 86.5h21M359 86.5h21M455 86.5h21 M143 114.5h45M239 114.5h21M359 114.5h21M479 114.5h21 M119 142.5h21M263 142.5h21M311 142.5h21M359 142.5h21"/>
+    <path stroke="oklch(81% 0.117 11.638)" d="M191 58.5h21M431 58.5h21 M95 86.5h21M263 86.5h21 M263 114.5h21 M143 142.5h21M191 142.5h21M335 142.5h21M383 142.5h21"/>
+    <path stroke="oklch(71.2% 0.194 13.428)" d="M167 58.5h21 M383 114.5h21"/>
+    <path stroke="oklch(58.6% 0.253 17.585)" d="M383 58.5h21 M167 86.5h21 M95 114.5h21 M431 142.5h21"/>
+    <path stroke="oklch(41% 0.159 10.272)" d="M359 58.5h21 M143 86.5h21 M287 114.5h21 M455 142.5h21"/>
+  </g>
+  <foreignObject x="116" y="171" width="340" height="77">
+    <math style="font-family:math;font-size:22px;color:oklch(27.4% .006 286.033)" xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+      <semantics>
+        <mrow>
+          <msub><mi mathvariant="bold">A</mi><mi>h</mi></msub>
+          <mo>=</mo>
+          <mi mathvariant="normal">softmax</mi><mo>&#x2061;</mo>
+          <mrow>
+            <mo fence="true">(</mo>
+            <mfrac>
+              <mrow><msub><mi mathvariant="bold">Q</mi><mi>h</mi></msub><msubsup><mi mathvariant="bold">K</mi><mi>h</mi><mi mathvariant="normal">⊤</mi></msubsup></mrow>
+              <msqrt><mn>64</mn></msqrt>
+            </mfrac>
+            <mo fence="true">)</mo>
+          </mrow>
+        </mrow>
+        <annotation encoding="application/x-tex">\mathbf{A}_h = \operatorname{softmax}\!\left( \frac{\mathbf{Q}_h \mathbf{K}_h^\top}{\sqrt{64}} \right)</annotation>
+      </semantics>
+    </math>
+  </foreignObject>
+</svg>

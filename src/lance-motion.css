@@ -1,0 +1,145 @@
+.lance-motion {
+  container-type: inline-size;
+  grid-area: 1 / 2 / 3;
+  place-self: center end;
+  width: 100%;
+  max-width: 35rem;
+  color: var(--color-zinc-800);
+  --cycle: 7.5s;
+  --phase: 0;
+}
+
+.lance-motion .track {
+  display: grid;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+
+.lance-motion .track > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.lance-motion .track > :last-child {
+  --phase: .5;
+  display: none;
+}
+
+.lance-motion img {
+  width: 100%;
+}
+
+.lance-motion code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 5cqi 0 3cqi;
+  font-size: 4cqi;
+  line-height: 1.48;
+  letter-spacing: -.04em;
+  white-space: pre;
+}
+
+.lance-motion figcaption {
+  display: flex;
+  align-items: center;
+  gap: 1.25em;
+  min-height: 2.75rem;
+  font-size: clamp(1rem, 4cqi, 1.25rem);
+  color: var(--color-zinc-600);
+}
+
+.lance-motion button {
+  margin-left: auto;
+  padding: .625rem;
+  cursor: pointer;
+  outline-offset: -3px;
+}
+
+.lance-motion button:is(:hover, :focus-visible) {
+  color: var(--color-rose-800);
+}
+
+.lance-motion [aria-label="Pause animation"] path:last-child,
+.lance-motion [aria-label="Play animation"] path:first-child {
+  display: none;
+}
+
+@container (width < 26rem) {
+  .diagram-note {
+    display: none;
+  }
+}
+
+@media (width < 48rem) {
+  .lance-motion {
+    grid-area: auto;
+    justify-self: center;
+    max-width: 26rem;
+    margin-top: 2rem;
+  }
+
+  .lance-motion figcaption {
+    gap: 3cqi;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .lance-motion .track > :last-child {
+    display: block;
+  }
+
+  .lance-motion :where(img, code, code > span, .track > span) {
+    animation: slide var(--cycle) ease-in-out infinite both;
+    animation-delay: calc((var(--phase) + var(--offset, 0)) * var(--cycle));
+    animation-play-state: var(--play, paused);
+  }
+
+  .lance-motion :where(img, .track > span) {
+    --offset: -.048;
+  }
+
+  .lance-motion code > span {
+    animation-name: rise;
+    animation-timing-function: cubic-bezier(.48, .04, .8, .58);
+  }
+
+  .lance-motion code > span:nth-child(2) {
+    --offset: .108;
+    --rise: 7lh;
+  }
+
+  .lance-motion code > span:nth-child(3) {
+    --offset: .216;
+    --rise: calc(100% + 1lh);
+  }
+
+  .lance-motion code {
+    animation-name: recoil;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lance-motion button {
+    display: none;
+  }
+}
+
+@keyframes slide {
+  0% { transform: translateX(112%); }
+  4.8%, 50% { transform: none; }
+  54.8%, 100% { transform: translateX(-112%); }
+}
+
+@keyframes rise {
+  0%, 54.8%, 100% { transform: translateY(var(--rise, 8lh)); }
+  4.8%, 50% { transform: none; }
+}
+
+@keyframes recoil {
+  0%, 7.68%, 18.48%, 29.28%, 45.2% { transform: none; }
+  4.8%, 15.6%, 26.4% { transform: none; animation-timing-function: ease-out; }
+  5.52%, 16.32%, 27.12% { transform: translateY(-2.5px); }
+  6.24%, 17.04%, 27.84% { transform: translateY(1.5px); }
+  6.96%, 17.76%, 28.56% { transform: translateY(-.5px); }
+  50%, 100% { transform: translateX(-112%); }
+}

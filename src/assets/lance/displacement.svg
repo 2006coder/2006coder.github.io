@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 248" fill="oklch(27.4% .006 286.033)" font-family="system-ui,sans-serif" font-size="22" font-weight="500">
+  <defs>
+    <marker id="axis" orient="auto" markerWidth="7" markerHeight="6" refX="6" refY="3">
+      <path d="M0 0L7 3L0 6L1.5 3Z"/>
+    </marker>
+    <marker id="tip" orient="auto" markerWidth="6" markerHeight="5" refX="4.5" refY="2.5">
+      <path fill="oklch(51.4% .222 16.935)" d="M0 0L6 2.5L0 5L1 2.5Z"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="oklch(27.4% .006 286.033)" stroke-width="1.8">
+    <path stroke="oklch(87.1% .006 286.286)" stroke-width="1.15" d="
+      M193 119l-128 64M234 126l-128 64M275 133l-128 64M316 140l-128 64
+      M357 147l-128 64M398 154l-128 64M439 161l-128 64M480 168l-128 64
+      M120 128l328 56M88 144l328 56M56 160l328 56M24 176l328 56"/>
+    <g marker-end="url(#axis)">
+      <path d="M152 112l342 58.4"/>
+      <path d="M152 112L13 181.5"/>
+      <path d="M152 112V11"/>
+    </g>
+    <path stroke="oklch(55.2% .016 285.938)" stroke-dasharray="5 5" d="M106 190V112M391 185V42"/>
+    <path d="M106 112L373 46.4" stroke="oklch(98.5% 0 none)" stroke-width="10"/>
+    <path d="M106 112L373 46.4" stroke="oklch(51.4% .222 16.935)" stroke-width="4.5" marker-end="url(#tip)"/>
+  </g>
+  <g stroke="oklch(98.5% 0 none)" stroke-width="3.5">
+    <circle cx="106" cy="112" r="9"/>
+    <circle cx="391" cy="42" r="9" fill="oklch(51.4% .222 16.935)"/>
+  </g>
+  <text x="496" y="179">y</text>
+  <text x="10" y="205">x</text>
+  <text x="129" y="22">z</text>
+  <text x="34" y="86">Reactant</text>
+  <text x="396" y="21" text-anchor="middle">Product target</text>
+  <foreignObject x="152" y="18" width="183" height="47">
+    <math style="font-family:math;font-size:26px;color:oklch(45.5% .188 13.697)" xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+      <semantics>
+        <mrow>
+          <mi mathvariant="normal">Δ</mi><mi mathvariant="bold">z</mi><mo>=</mo>
+          <msub><mi mathvariant="bold">z</mi><mi mathvariant="normal">p</mi></msub>
+          <mo>−</mo>
+          <msub><mi mathvariant="bold">z</mi><mi mathvariant="normal">r</mi></msub>
+        </mrow>
+        <annotation encoding="application/x-tex">\Delta \mathbf{z} = \mathbf{z}_{\mathrm p} - \mathbf{z}_{\mathrm r}</annotation>
+      </semantics>
+    </math>
+  </foreignObject>
+</svg>

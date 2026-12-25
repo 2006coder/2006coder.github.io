@@ -1,11 +1,117 @@
 @import "tailwindcss";
+@import "./lance-motion.css";
 
-@theme {
-  --color-paper: #faf5e8;
-  --color-ink: #24372e;
-  --color-rust: #a23d27;
-  --color-highlight: #eee3bb;
-  --color-rule: #cbc7b6;
-  --color-muted: #555b49;
-  --font-sans: Arial;
+@theme inline {
+  --color-paper: var(--color-zinc-50);
+  --color-ink: var(--color-zinc-950);
+  --color-rule: var(--color-zinc-200);
+  --color-muted: var(--color-zinc-600);
+  --color-accent: var(--color-rose-800);
+}
+
+@layer base {
+  html {
+    --nav-height: 4rem;
+    --header-height: calc(var(--nav-height) + env(safe-area-inset-top) + 1px);
+    scroll-padding-top: var(--header-height);
+  }
+
+  @media (width >= 48rem) {
+    html {
+      --nav-height: 5.75rem;
+    }
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+    color: var(--color-zinc-950);
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
+  strong {
+    color: var(--color-zinc-950);
+    font-weight: 500;
+  }
+
+  li::marker {
+    color: var(--color-zinc-400);
+  }
+
+  a {
+    text-underline-offset: 0.19em;
+    text-decoration-thickness: 1px;
+    text-decoration-skip-ink: auto;
+  }
+}
+
+@layer components {
+  .hero {
+    min-height: calc(100svh - var(--header-height));
+    @apply grid grid-cols-1 content-center pt-[clamp(2.5rem,6svh,4rem)] pb-8 md:py-7 md:grid-cols-[1.1fr_1fr] md:gap-x-6 lg:gap-x-12;
+  }
+
+  @media (width < 48rem) {
+    .hero > :is(h1, div) {
+      text-align: center;
+    }
+
+    .hero p {
+      margin-inline: auto;
+      text-wrap: balance;
+    }
+  }
+
+  .hero p:first-child {
+    @apply mt-6 md:mt-8;
+  }
+
+  .hero p + p {
+    @apply mt-3 md:mt-6;
+  }
+
+  .hero p + div {
+    @apply mt-4 md:mt-10;
+  }
+
+  @media (width >= 48rem) and (height < 39rem) {
+    .hero p:first-child, .hero p + p, .hero p + div {
+      margin-top: 1.25rem;
+    }
+  }
+
+  .work-entry {
+    @apply grid grid-cols-1 gap-y-4 py-7 md:gap-y-5 md:py-8 lg:grid-cols-[35%_minmax(0,1fr)] lg:gap-x-14 lg:py-10;
+  }
+
+  .work-entry + .work-entry, #publications + .work-entry {
+    @apply border-t border-rule;
+  }
+
+  .work-entry > figure {
+    @apply mx-auto w-full max-w-[32rem] self-start lg:col-start-1 lg:row-span-2 lg:row-start-1;
+  }
+
+  .work-entry h3, .work-entry h4 {
+    @apply text-[clamp(1.375rem,6vw,1.625rem)] font-medium leading-tight md:leading-[1.2] tracking-tight md:text-[2.375rem];
+  }
+
+  .work-meta {
+    @apply text-base leading-normal text-muted md:text-[1.375rem];
+  }
+
+  .work-entry > div > p:not(.work-meta) {
+    @apply text-justify hyphens-auto;
+    hyphenate-limit-chars: 8 4 3;
+  }
+
+  .work-entry > div > a {
+    @apply inline-block;
+  }
 }

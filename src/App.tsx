@@ -18,7 +18,7 @@ export default function App({ page = "index" }: { page?: string }) {
   if (page === "librechat") content = <LibreChatPage />;
   if (page === "sfm") content = <SfmPage />;
   return (
-    <Layout>
+    <Layout home={page === "index"}>
       <Suspense fallback={<p>Loading...</p>}>{content}</Suspense>
     </Layout>
   );

@@ -1,312 +1,407 @@
-import { title, meta } from "../styles";
+import { LanceAffiliation } from "../components/LanceAffiliation";
 import { Link } from "../components/Link";
 import robot from "../assets/nyx-v.jpg";
-import epipolarPlane from "../assets/robotics/epipolar-plane.svg";
-import epipolarLine from "../assets/robotics/epipolar-line.svg";
+import calibration from "../assets/robotics/calibration.webp";
+import library from "../assets/earlham-library.webp";
+import librechat from "../assets/sysadmin/librechat-gemma.webp";
+import network from "../assets/sysadmin/network.svg?no-inline";
+import enzyme from "../assets/carbonic-anhydrase.webp";
+import ieee from "../assets/papers/ieee-xplore.webp?no-inline";
+import acl from "../assets/papers/acl.webp";
+import definitions from "../assets/papers/definitions.webp";
+import prosody from "../assets/papers/prosody.webp";
+
+const papers = [
+  {
+    id: "acl-publication",
+    preview: acl,
+    title:
+      "A Two-Stage AI System for Interpretable ACL Tear Screening in Connected Health Environments",
+    venue: "IEEE/ACM CHASE",
+    date: "August 2026",
+    authorship: "First author",
+    document: "11668005",
+    doi: "10.1109/CHASE69719.2026.00093",
+    summary:
+      "I built a 2.5D ResNet50 classifier that combines seven MRI slices using learned attention and max pooling. Each slice contributes three channels for intensity, Frangi vesselness, and local variance. On a held-out set of 30 patients, the model achieved an AUC of 0.848, compared with 0.719 for the baseline. I presented the work at the University of Pittsburgh.",
+  },
+  {
+    id: "definitions-publication",
+    preview: definitions,
+    title: "Word Definitions from Large Language Models",
+    venue: "IEEE ICSC",
+    date: "February 3, 2025",
+    authorship: "First author",
+    document: "11036288",
+    doi: "10.1109/ICSC64641.2025.00028",
+    arxiv: "2311.06362",
+    preprint: "November 10, 2023",
+    summary:
+      "I compared ChatGPT’s definitions with entries from three published dictionaries and found comparable accuracy. On rare words, definitions derived from ChatGPT embeddings retained accuracy better than those from GloVe and FastText.",
+  },
+  {
+    id: "prosody-publication",
+    preview: prosody,
+    title: "Prosody Analysis of Audiobooks",
+    venue: "IEEE ICSC",
+    date: "February 3, 2025",
+    authorship: "Second author",
+    document: "11036320",
+    doi: "10.1109/ICSC64641.2025.00036",
+    arxiv: "2310.06930",
+    preprint: "October 10, 2023",
+    summary:
+      "We aligned 93 books with their audiobook recordings to study how text predicts pitch, volume, and speaking rate. Across 24 evaluation books, our predictions tracked human narration more closely than a commercial text-to-speech system for pitch in 22 books and volume in 23.",
+  },
+];
 
 export function WorkPage() {
   return (
-    <section id="work" >
-      <h2 className={title}>Work &amp; research</h2>
-      <section id="publications" className="mb-9">
-        <h2 className="mb-4 text-[32px] font-bold leading-tight wrap-break-word sm:text-[40px]">
-          Publications &amp; latest manuscript
+    <section id="work" className="border-t border-zinc-300 pt-8 md:pt-10">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+        <h2 className="text-[clamp(1.875rem,8vw,2.25rem)] md:text-[clamp(2.5rem,7vw,4rem)] font-medium leading-tight tracking-[-0.035em]">
+          Work &amp; research
         </h2>
-        <article className="py-10 sm:py-12">
-          <h3 className="mb-4 text-[30px] font-bold leading-tight wrap-break-word sm:text-[38px]">
-            <Link href="/lance">LANCE-7R: enzyme kinetics prediction</Link>
-          </h3>
-          <p className="mb-7 text-[22px] leading-relaxed sm:text-2xl">
-            I'm the <strong>first author</strong> and am revising this 2026 manuscript for journal submission.
-          </p>
-          <p className="mb-5">
-            <strong className="bg-[#dce8cf] px-1 text-ink">Laboratory of Molecular and Thermodynamic Modeling</strong>
-            <br/>
-            at the <strong className="bg-highlight px-1 text-rust">University of Maryland</strong>
-          </p>
-          <p className="mb-5">
-            I built a <strong>22.53M-parameter PyTorch model</strong> that predicts
-            enzyme turnover, Michaelis constants, and inhibition constants with
-            one shared backbone. Molecule-conditioned cross-attention connects frozen ESM++
-            protein embeddings with RDKit molecular graphs encoded by a directed
-            message-passing network.
-          </p>
-          <ul className="mb-6 list-disc space-y-4 pl-6">
-            <li>
-              <strong>Benchmark performance.</strong> On 1,193 held-out inhibition
-              measurements, LANCE-7R reduced mean absolute error on the log₁₀ scale by{" "}
-              <strong className="bg-highlight px-1 text-rust">8.9%</strong> against retrained{" "}
-              <Link newTab href="https://www.nature.com/articles/s41467-025-57215-9">CatPred</Link>.
-              On 348 turnover measurements in the OOD99 cohort, R² rose from 0.323 to 0.395.
-            </li>
-            <li>
-              <strong>Experimental design.</strong> I ran a four-condition ablation and
-              audited 20 archived training runs. When I excluded enzyme clusters seen
-              in any of the three tasks, the estimated turnover R² gain from retrieval
-              shrank from 0.0332 to 0.0020. Both intervals included zero.
-            </li>
-            <li>
-              <strong>GPU systems.</strong> On NCSA Delta, I rebuilt the embedding
-              cache for 12,897 protein sequences, resolved a BF16 precision discrepancy,
-              and launched a controlled study of how training order affects predictions.
-            </li>
-          </ul>
-          <p className="mb-5">
-            I began this research in summer 2026 with <strong>Professor Jeffery B. Klauda</strong>{" "}
-            and <strong>PhD student Kinjal Mondal</strong>.
-          </p>
-          <p>
-            <Link href="/lance">LANCE-7R methods and benchmark results</Link>
-          </p>
-        </article>
-        <article id="acl-publication" className="py-10 sm:py-12">
-          <h3 className="mb-4 text-[30px] font-bold leading-tight wrap-break-word sm:text-[38px]">
-            <Link newTab href="https://ieeexplore.ieee.org/document/11668005">
-              A Two-Stage AI System for Interpretable ACL Tear Screening in Connected
-              Health Environments
+        <Link href="#publications" className="text-lg md:text-2xl">
+          Three IEEE publications
+        </Link>
+      </div>
+      <article id="lance" className="work-entry">
+        <header>
+          <h3>
+            <Link variant="title" href="/lance">
+              LANCE-7R: predicting enzyme kinetics
             </Link>
           </h3>
-          <p className="mt-5 mb-3 text-[28px] leading-snug sm:text-[34px]">
-            <strong className="bg-highlight px-1 text-rust">IEEE/ACM CHASE 2026</strong>
-          </p>
-          <p className="mb-7 text-[22px] leading-relaxed sm:text-2xl">
-            <strong className="bg-highlight px-1 text-rust">First author</strong> | <strong className="bg-highlight px-1 text-rust">PUBLISHED</strong>{" "}
-            August 2026
-          </p>
-          <ul className="mb-6 list-disc space-y-4 pl-6">
-            <li><strong>0.848 AUC versus 0.719 for the baseline</strong> on the
-              paper's 30-patient held-out test set.</li>
-            <li><strong>My contribution:</strong> a custom 2.5D ResNet50 classifier
-              combining seven MRI slices, three input channels (intensity, Frangi
-              vesselness, and local variance), and learned slice attention with max pooling.</li>
-            <li>Presented at the <strong>University of Pittsburgh</strong>.</li>
-          </ul>
-          <p className="mb-3 break-words">
-            <Link newTab href="https://ieeexplore.ieee.org/document/11668005">
-              https://ieeexplore.ieee.org/document/11668005
+          <LanceAffiliation />
+        </header>
+        <figure>
+          <Link href="/lance#structure">
+            <img
+              src={enzyme}
+              alt="Explore human carbonic anhydrase II with carbon dioxide in its active site"
+              width="960"
+              height="960"
+              loading="lazy"
+              decoding="async"
+              className="mx-auto w-full max-w-[24rem] mix-blend-multiply lg:max-w-none"
+            />
+          </Link>
+          <figcaption className="work-meta mt-4">
+            Human carbonic anhydrase II with CO₂ bound near zinc (gold). All 260 residues in the
+            CatPred-DB sequence match the sequence deposited in{" "}
+            <Link newTab href="https://www.rcsb.org/structure/3D92">
+              PDB 3D92
             </Link>
-          </p>
-          <p className="break-words">
-            <Link newTab href="https://doi.org/10.1109/CHASE69719.2026.00093">
-              DOI: 10.1109/CHASE69719.2026.00093
-            </Link>
-          </p>
-        </article>
-        <article className="py-10 sm:py-12">
-          <h3 className="mb-4 text-[30px] font-bold leading-tight wrap-break-word sm:text-[38px]">
-            <Link newTab href="https://ieeexplore.ieee.org/document/11036288">
-              Word Definitions from Large Language Models
-            </Link>
-          </h3>
-          <p className="mt-5 mb-3 text-[28px] leading-snug sm:text-[34px]">
-            <strong className="bg-highlight px-1 text-rust">IEEE ICSC 2025</strong>
-          </p>
-          <p className="mb-7 text-[22px] leading-relaxed sm:text-2xl">
-            <strong className="bg-highlight px-1 text-rust">First author</strong> | <strong className="bg-highlight px-1 text-rust">PUBLISHED</strong>{" "}
-            February 3, 2025
-          </p>
-          <ul className="mb-6 list-disc space-y-4 pl-6">
-            <li>Compared ChatGPT-generated definitions with <strong>three published
-              dictionaries</strong>, finding comparable accuracy.</li>
-            <li>ChatGPT-based embedding definitions retained accuracy on
-              <strong> rare words better than GloVe and FastText</strong>.</li>
-          </ul>
-          <p className="mb-3 break-words">
-            <Link newTab href="https://ieeexplore.ieee.org/document/11036288">
-              https://ieeexplore.ieee.org/document/11036288
-            </Link>
-          </p>
-          <p className="mb-3 break-words">
-            <Link newTab href="https://doi.org/10.1109/ICSC64641.2025.00028">
-              DOI: 10.1109/ICSC64641.2025.00028
-            </Link>
-          </p>
-          <p className="text-lg text-muted">Preprint first posted November 10, 2023</p>
-        </article>
-        <article className="py-10 sm:py-12">
-          <h3 className="mb-4 text-[30px] font-bold leading-tight wrap-break-word sm:text-[38px]">
-            <Link newTab href="https://ieeexplore.ieee.org/document/11036320">
-              Prosody Analysis of Audiobooks
-            </Link>
-          </h3>
-          <p className="mt-5 mb-3 text-[28px] leading-snug sm:text-[34px]">
-            <strong className="bg-highlight px-1 text-rust">IEEE ICSC 2025</strong>
-          </p>
-          <p className="mb-7 text-[22px] leading-relaxed sm:text-2xl">
-            Second author | <strong className="bg-highlight px-1 text-rust">PUBLISHED</strong>{" "}
-            February 3, 2025
-          </p>
-          <ul className="mb-6 list-disc space-y-4 pl-6">
-            <li><strong>93 aligned book-audiobook pairs</strong> to study how
-              narrative text predicts pitch, volume, and speaking rate.</li>
-            <li>Across 24 evaluation books, predictions correlated more closely
-              with human narration than a commercial text-to-speech system for
-              <strong> pitch in 22 books and volume in 23</strong>.</li>
-          </ul>
-          <p className="mb-3 break-words">
-            <Link newTab href="https://ieeexplore.ieee.org/document/11036320">
-              https://ieeexplore.ieee.org/document/11036320
-            </Link>
-          </p>
-          <p className="mb-3 break-words">
-            <Link newTab href="https://doi.org/10.1109/ICSC64641.2025.00036">
-              DOI: 10.1109/ICSC64641.2025.00036
-            </Link>
-          </p>
-          <p className="text-lg text-muted">Preprint first posted October 10, 2023</p>
-        </article>
-      </section>
-      <article id="librechat" className="pt-16 pb-6">
-        <h2 className="mb-4 text-[32px] font-bold leading-tight wrap-break-word sm:text-[40px]">
-          LibreChat for Earlham College ITS
-        </h2>
-        <p className={meta}>
-          Earlham ITS &amp; System Administration team | Primary maintainer
-        </p>
-        <p className="mb-5">
-          I collaborate directly with Earlham ITS department to build and maintain{" "}
-          <Link href="https://chat.cluster.earlham.edu">Earlham's chat platform</Link>,
-          a custom LibreChat deployment in internal beta. As primary maintainer, I
-          support about <strong>150 daily users</strong>, with <strong>Earlham SSO</strong> sign-in
-          and occasional contributions from two teammates.
-        </p>
-        <ul className="mb-6 list-disc space-y-4 pl-6">
-          <li><strong>Local LLM inference:</strong> migrated from Ollama to <strong>llama.cpp</strong>
-            {" "}across <strong>2 Linux nodes and 4 NVIDIA A5000 GPUs</strong>, with replica
-            routing, failover, and GPU memory allocation for models up to <strong>80B parameters</strong>.</li>
-          <li><strong>Self-service API keys:</strong> model selection, expiry, and revocation
-            let students use campus-hosted models in their own tools without a laptop GPU.</li>
-          <li><strong>Isolated coding workspaces:</strong> separate filesystem identities,
-            <strong> 15 GiB per-user quotas</strong>, network restrictions, read-only
-            system files, and a <strong>120-second command timeout</strong>.</li>
-          <li><strong>Service operations:</strong> a <strong>$3 daily online-model budget</strong>
-            {" "}per user, MongoDB backups, and database recovery tested in isolated containers.</li>
-        </ul>
-        <p className="mb-5">
-          <Link href="/librechat">What I built, maintained, and learned --&gt;</Link>
-        </p>
-      </article>
-      <article id="sysadmin" className="pt-16 pb-6">
-        <h2 className="mb-4 text-[32px] font-bold leading-tight wrap-break-word sm:text-[40px]">
-          Systems administration at Earlham
-        </h2>
-        <p className={meta}>Student systems administrator | February 2025-present</p>
-        <p className="mb-5">
-          I administer <strong>Linux servers, scientific software, and dependencies</strong>
-          {" "}for Earlham's STEM coursework and research. My main focus is
-          <strong> Faraday's GPU computing environment</strong>.
-        </p>
-        <ul className="mb-6 list-disc space-y-4 pl-6">
-          <li><strong>PyTorch and TensorFlow:</strong> separate Conda environments with
-            <strong> CUDA 12.4 and Jupyter kernels</strong>, avoiding framework dependency conflicts.</li>
-          <li><strong>Python 3.13 and environment modules:</strong> shared installations
-            on Faraday and Pollock, with dependency pinning to preserve GPU compatibility.</li>
-          <li><strong>Wildcard TLS renewal:</strong> automated with <strong>Certbot,
-            RFC 2136 DNS challenges, and BIND TSIG</strong> authentication.</li>
-          <li><strong>NFS shared storage:</strong> restored persistent home-directory
-            mounts on <strong>2 backup servers</strong>, Rossum and Dijkstra.</li>
-        </ul>
-        <p className="mb-5">
-          <Link href="/sysadmin">Servers, software &amp; what I learned --&gt;</Link>
-        </p>
-      </article>
-      <article id="teaching" className="pt-16 pb-6">
-      <h2 className="mb-4 text-[32px] font-bold leading-tight wrap-break-word sm:text-[40px]">Tutoring &amp; teaching</h2>
-      <p className="mb-5">Since September 2026, I've tutored:</p>
-      <ul className="mb-5 list-disc space-y-2 pl-6">
-        <li>Electromagnetism, Waves and Optics (PHYS 230)</li>
-        <li>Electromagnetism, Waves and Optics (With Calculus) (PHYS 235)</li>
-        <li>Calculus B</li>
-      </ul>
-      <p className="mb-5">
-        In this Earlham campus job, I hold tutoring hours every
-        Wednesday, 7-9 p.m. I've helped several students understand equations more clearly and apply
-        them to course problems.
-      </p>
-      <p className="mb-5">
-        My Calculus A TA position (teaching assistant) ended in May 2026. I chose to explore physics
-        tutoring rather than continue as a TA.
-      </p>
-      </article>
-      <article id="robotics" className="pt-16 pb-6">
-        <h2 className="mb-4 text-[32px] font-bold leading-tight wrap-break-word sm:text-[40px]">
-          From cameras to robot-ready scenes
-        </h2>
-        <p className={meta}>
-          Perception and Robotics Group, UMD | Summer 2025
-          <br/>
-          With <strong className="bg-highlight px-1 text-rust">Professor Yiannis Aloimonos</strong>{" "}
-          and <strong className="bg-highlight px-1 text-rust">Pavan Mantripragada</strong>
-        </p>
-        <p className="mb-5">
-          My work at UMD took me from <strong>pixel-level matrix operations</strong> to
-          <strong> structure from motion (SfM), COLMAP, Gaussian Splatting, and RLBench</strong>.
-          I started by implementing <strong>Gaussian filters, image derivatives in the
-          x and y directions, and edge detection from scratch</strong>,
-          without image-processing libraries.
-        </p>
-        <p className="mb-5">
-          A <strong>3x3 fundamental matrix</strong> constrains a point's match in the second image to a line.
-          My write-up derives this matrix from <strong>at least 8 independent correspondences</strong>
-          {" "}and explains two uses of <strong>singular value decomposition (SVD)</strong>:
-          finding a unit-length <strong>least-squares solution</strong>, then enforcing
-          the <strong>rank-two constraint</strong> required by epipolar geometry.
-        </p>
-        <p className="mb-5">
-          Understanding the linear algebra helped me see why each step in the
-          reconstruction code was needed.
-        </p>
-        <p className="mb-5">
-          <Link href="/sfm">Read my full SfM derivation and SVD proof</Link>
-        </p>
-        <figure className="my-7">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <img src={epipolarPlane} width="460" height="400" loading="lazy"
-              className="w-full"
-              alt="The two camera centers C and C' and a scene point X define the epipolar plane." />
-            <img src={epipolarLine} width="445" height="400" loading="lazy"
-              className="w-full"
-              alt="Possible scene points along the ray through x project onto the epipolar line l' in the second camera." />
-          </div>
-          <figcaption className={meta}>
-            Epipolar geometry: a point in one image constrains its match in the
-            other image to a line.
+            .
           </figcaption>
         </figure>
-        <p className="mb-5">
-          The practical connection: in my reconstruction experiments, standing still and
-          rotating the camera did not provide enough parallax.
-          Translation supplies the viewpoint change needed to recover
-          depth. Understanding the geometry helped me explain why the capture setup
-          mattered, beyond whether the code ran.
-        </p>
+        <div className="space-y-5">
+          <p>
+            I built a 22.53M-parameter PyTorch model that learns a shared latent representation to
+            predict enzyme turnover, Michaelis constants, and inhibition constants.
+            Molecule-conditioned cross-attention connects frozen ESM++ protein embeddings with RDKit
+            molecular graphs encoded by a directed message-passing network.
+          </p>
+          <p>
+            I used two auxiliary Joint-Embedding Predictive Architecture (JEPA) objectives to train
+            separate binding and reaction pathways. The reaction pathway predicts how a reactant’s
+            representation shifts toward its product in latent space. Inference requires no product
+            data.
+          </p>
+          <p>
+            Predicting inhibition constants could help prioritize compounds for drug discovery. On
+            1,193 held-out inhibition measurements,{" "}
+            <span className="whitespace-nowrap">LANCE-7R</span> reduced mean absolute error on the
+            log₁₀ scale by 8.9% compared with our retrained version of{" "}
+            <Link newTab href="https://www.nature.com/articles/s41467-025-57215-9">
+              CatPred
+            </Link>
+            , a model published in Nature Communications in 2025.
+          </p>
+          <p>
+            <Link href="/lance">Architecture, benchmarks, and training on NCSA Delta</Link>
+          </p>
+        </div>
       </article>
-      <article id="nyx" className="pt-16 pb-6">
-        <h2 className="mb-4 text-[32px] font-bold leading-tight wrap-break-word sm:text-[40px]">
-          NYX-V quadruped
-        </h2>
-        <p className="mb-5">
-          I built a <strong>12-degree-of-freedom quadruped</strong> with a custom
-          <strong> 3D-printed chassis</strong> and an <strong>ESP32</strong> controller.
-          The firmware uses <strong>C++ and FreeRTOS</strong>, separating Wi-Fi and
-          inverse-kinematics control across the ESP32's two cores. <strong>Inverse
-          kinematics</strong> converts desired foot positions into joint angles.
-        </p>
-        <figure className="my-7">
-          <img
-            className="w-full"
-            src={robot}
-            loading="lazy"
-            width="480"
-            height="270"
-            alt="Bach's NYX-V quadruped robot with its printed frame, motors, and electronics."
-          />
-        </figure>
-        <p className="mb-5">
-          <Link href="https://www.youtube.com/watch?v=fpvw82l82EE">
-            Watch the robot
+      <section
+        id="publications"
+        aria-labelledby="papers-heading"
+        className="border-t border-zinc-300 pt-8 md:pt-10"
+      >
+        <h3
+          id="papers-heading"
+          className="text-[clamp(1.5rem,6.5vw,1.875rem)] font-medium leading-tight tracking-tight md:text-[2.5rem]"
+        >
+          I’ve published three IEEE papers, two as first author.
+        </h3>
+        {papers.map((paper) => {
+          const href = `https://ieeexplore.ieee.org/document/${paper.document}`;
+          return (
+            <article key={paper.id} id={paper.id} className="work-entry">
+              <header>
+                <h4>
+                  <Link variant="title" newTab href={href}>
+                    {paper.title}
+                  </Link>
+                </h4>
+                <p className="mt-3 text-ink">{paper.venue}</p>
+                <p className="work-meta">
+                  <strong className="font-semibold">{paper.authorship}</strong>, {paper.date}
+                </p>
+              </header>
+              <figure>
+                <Link
+                  newTab
+                  href={href}
+                  className="block border border-zinc-300 hover:border-accent"
+                >
+                  <img
+                    src={ieee}
+                    width="1240"
+                    height="166"
+                    alt="IEEE Xplore"
+                    loading="lazy"
+                    className="w-full"
+                  />
+                  <img
+                    src={paper.preview}
+                    alt={`${paper.preprint ? "Preprint" : "Manuscript"} preview of ${paper.title}`}
+                    width="1350"
+                    height="990"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full"
+                  />
+                </Link>
+              </figure>
+              <div className="space-y-4">
+                <p>{paper.summary}</p>
+                <p className="work-meta">
+                  <Link newTab className="wrap-anywhere" href={`https://doi.org/${paper.doi}`}>
+                    DOI: {paper.doi}
+                  </Link>
+                </p>
+                {paper.preprint && (
+                  <p className="work-meta">
+                    <Link newTab href={`https://arxiv.org/abs/${paper.arxiv}`}>
+                      arXiv preprint
+                    </Link>{" "}
+                    first posted {paper.preprint}
+                  </p>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </section>
+      <article id="librechat" className="work-entry">
+        <header>
+          <h3>
+            <Link variant="title" href="/librechat">
+              LibreChat for Earlham College ITS
+            </Link>
+          </h3>
+          <p className="work-meta mt-3">
+            Primary maintainer, Earlham ITS &amp; System Administration
+          </p>
+        </header>
+        <figure>
+          <Link href={librechat} className="block border border-rule hover:border-accent">
+            <img
+              src={librechat}
+              width="1280"
+              height="742"
+              loading="lazy"
+              decoding="async"
+              alt="Enlarge the Earlham College LibreChat interface with Gemma 4 26B selected"
+            />
           </Link>
-        </p>
+          <figcaption className="work-meta mt-3">
+            Earlham’s LibreChat interface with model settings and the daily usage budget.
+          </figcaption>
+        </figure>
+        <div className="space-y-5">
+          <p>
+            I work with Earlham ITS to build and maintain{" "}
+            <Link href="https://chat.cluster.earlham.edu">Earlham’s chat platform</Link>, a custom
+            LibreChat deployment in internal beta. About 150 people use it daily, signing in through
+            Earlham SSO. Two teammates also contribute to the platform.
+          </p>
+          <p>
+            I migrated local inference from Ollama to llama.cpp across two Linux nodes and four
+            NVIDIA A5000 GPUs. I configured replica routing, failover, and GPU memory allocation for
+            models with up to 80 billion parameters.
+          </p>
+          <p>
+            Students can select models, set expiration dates, and revoke API keys for their own
+            tools. Each coding workspace has an isolated filesystem identity, a 15 GiB quota,
+            network restrictions, read-only system files, and a 120-second command timeout.
+          </p>
+          <p>
+            I enforce a $3 daily budget per user for online models and test MongoDB backup recovery
+            in isolated containers.
+          </p>
+          <Link href="/librechat">How I run LibreChat at Earlham</Link>
+        </div>
+      </article>
+      <article id="sysadmin" className="work-entry">
+        <header>
+          <h3>
+            <Link variant="title" href="/sysadmin">
+              Systems administration at Earlham
+            </Link>
+          </h3>
+          <p className="work-meta mt-3">Student systems administrator since February 2025</p>
+        </header>
+        <figure>
+          <Link href="/sysadmin">
+            <img
+              src={network}
+              width="640"
+              height="460"
+              className="w-full"
+              loading="lazy"
+              decoding="async"
+              alt="Systems administration overview, illustrated by three server stacks connected to a switch"
+            />
+          </Link>
+        </figure>
+        <div className="space-y-5">
+          <p>
+            I administer Linux servers and scientific software for Earlham’s STEM courses and
+            research labs. On Faraday, I set up separate Conda environments for PyTorch and
+            TensorFlow with CUDA 12.4, so students can switch frameworks in Jupyter without
+            dependency conflicts.
+          </p>
+          <p>
+            I maintain shared Python 3.13 installations and environment modules on Faraday and
+            Pollock. I also automated wildcard TLS certificate renewal with Certbot, RFC 2136 DNS
+            challenges, and BIND TSIG authentication.
+          </p>
+          <p>
+            On Rossum and Dijkstra, two backup servers, I restored persistent NFS mounts so users
+            could access their home directories after a reboot.
+          </p>
+          <Link href="/sysadmin">My work on Faraday and the department servers</Link>
+        </div>
+      </article>
+      <article id="teaching" className="work-entry">
+        <header>
+          <h3>Tutoring &amp; teaching</h3>
+          <p className="work-meta mt-3">Earlham College, physics and mathematics</p>
+        </header>
+        <figure>
+          <img
+            src={library}
+            width="840"
+            height="553"
+            loading="lazy"
+            decoding="async"
+            className="w-full"
+            alt="Sunlit paths and flowering trees seen from study desks inside Earlham College Library"
+          />
+          <figcaption className="work-meta mt-3">Earlham College Library</figcaption>
+        </figure>
+        <div className="space-y-5">
+          <p>
+            Since September 2026, I’ve tutored students in Calculus B and both versions of
+            Electromagnetism, Waves and Optics (PHYS 230 and the calculus-based PHYS 235).
+          </p>
+          <p>
+            I hold tutoring hours on Wednesdays from 7 to 9 p.m. I help students interpret equations
+            and apply them to course problems. I previously worked as a Calculus A teaching
+            assistant through May 2026.
+          </p>
+        </div>
+      </article>
+      <article id="robotics" className="work-entry">
+        <header>
+          <h3>
+            <Link variant="title" href="/sfm">
+              From cameras to robot-ready scenes
+            </Link>
+          </h3>
+          <p className="work-meta mt-3">
+            Perception and Robotics Group,{" "}
+            <strong className="font-semibold">University of Maryland</strong>, Summer 2025
+          </p>
+        </header>
+        <figure>
+          <Link href={calibration}>
+            <img
+              src={calibration}
+              width="960"
+              height="720"
+              loading="lazy"
+              decoding="async"
+              className="w-full"
+              alt="Enlarge the camera calibration plots comparing detected and reprojected points and showing error by square size"
+            />
+          </Link>
+          <figcaption className="work-meta mt-3">
+            Camera calibration. The lowest reprojection error in this test occurred at a square size
+            of 25 mm.
+          </figcaption>
+        </figure>
+        <div className="space-y-5">
+          <p>
+            Working with Professor Yiannis Aloimonos and Pavan Mantripragada, I implemented Gaussian
+            filters, image derivatives, and edge detection from scratch. I then explored structure
+            from motion (SfM), COLMAP, Gaussian splatting, and RLBench.
+          </p>
+          <p>
+            During reconstruction, I found that rotating the camera in place gave me too little
+            parallax to recover depth. Moving the camera between exposures gave me the change in
+            viewpoint I needed.
+          </p>
+          <p>
+            My write-up derives the 3 × 3 fundamental matrix from at least eight independent point
+            correspondences. I show how singular value decomposition first finds a unit-length
+            least-squares solution and then enforces the rank-two constraint required by epipolar
+            geometry.
+          </p>
+          <Link href="/sfm">Read my full SfM derivation and SVD proof</Link>
+        </div>
+      </article>
+      <article id="nyx" className="work-entry">
+        <h3>NYX-V quadruped</h3>
+        <figure>
+          <Link
+            href="https://www.youtube.com/watch?v=fpvw82l82EE"
+            newTab
+            variant="media"
+            className="group block"
+          >
+            <span className="flex items-center gap-3 bg-slate-950 px-4 py-3 text-lg font-medium text-white group-hover:bg-slate-800">
+              <svg viewBox="0 0 32 22" width="32" height="22" aria-hidden="true">
+                <rect width="32" height="22" rx="5" className="fill-red-600" />
+                <path d="M13 6v10l9-5Z" fill="currentColor" />
+              </svg>
+              Watch on YouTube
+            </span>
+            <img
+              src={robot}
+              width="480"
+              height="270"
+              loading="lazy"
+              decoding="async"
+              className="w-full"
+              alt="Bach’s NYX-V quadruped robot with its 3D-printed frame, motors, and electronics"
+            />
+          </Link>
+        </figure>
+        <div className="space-y-5">
+          <p>
+            I built a 12-degree-of-freedom quadruped with a custom 3D-printed chassis and an ESP32
+            controller. The firmware uses C++ and FreeRTOS to separate Wi-Fi and inverse kinematics
+            across the ESP32’s two cores.
+          </p>
+          <p>
+            The inverse kinematics solver converts the desired position of each foot into joint
+            angles for the leg motors.
+          </p>
+        </div>
       </article>
     </section>
   );
