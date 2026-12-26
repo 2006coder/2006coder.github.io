@@ -199,11 +199,11 @@ export function WorkPage() {
         <header>
           <h3>
             <Link variant="title" href="/librechat">
-              LibreChat for Earlham College ITS
+              LibreChat and multi-GPU inference
             </Link>
           </h3>
           <p className="work-meta mt-3">
-            Primary maintainer, Earlham ITS &amp; System Administration
+            Primary maintainer, Earlham College ITS &amp; System Administration
           </p>
         </header>
         <figure>
@@ -223,33 +223,35 @@ export function WorkPage() {
         </figure>
         <div className="space-y-5">
           <p>
-            I work with Earlham ITS to build and maintain{" "}
-            <Link href="https://chat.cluster.earlham.edu">Earlham’s chat platform</Link>, a custom
-            LibreChat deployment in internal beta. About 150 people use it daily, signing in through
-            Earlham SSO. Two teammates also contribute to the platform.
+            I run the LLM inference service behind{" "}
+            <Link href="https://chat.cluster.earlham.edu">Earlham’s LibreChat</Link>, an internal
+            beta with about 150 daily users. I migrated inference from Ollama to llama.cpp
+            across two Linux servers with four NVIDIA RTX A5000 GPUs.
           </p>
           <p>
-            I migrated local inference from Ollama to llama.cpp across two Linux nodes and four
-            NVIDIA A5000 GPUs. I configured replica routing, failover, and GPU memory allocation for
-            models with up to 80 billion parameters.
+            To serve 80-billion-parameter models, I kept the weights in GPU memory and
+            moved quantized key-value caches to system RAM. I expanded local context
+            windows to as many as 131,072 tokens.
           </p>
           <p>
-            Students can select models, set expiration dates, and revoke API keys for their own
-            tools. Each coding workspace has an isolated filesystem identity, a 15 GiB quota,
-            network restrictions, read-only system files, and a 120-second command timeout.
+            I configured LiteLLM for load balancing and automatic failover. In a test
+            with eight concurrent requests, each server handled four. I then verified
+            that requests still completed with one server offline.
           </p>
           <p>
-            I enforce a $3 daily budget per user for online models and test MongoDB backup recovery
-            in isolated containers.
+            I built self-service key management for an OpenAI-compatible API and
+            sandboxed workspaces where coding agents can execute Python. I also
+            integrated retrieval-augmented generation (RAG) with Ollama embeddings
+            and added OCR for scanned PDFs through the Model Context Protocol (MCP).
           </p>
-          <Link href="/librechat">How I run LibreChat at Earlham</Link>
+          <Link href="/librechat">Model serving, API design, and agent isolation</Link>
         </div>
       </article>
       <article id="sysadmin" className="work-entry">
         <header>
           <h3>
             <Link variant="title" href="/sysadmin">
-              Systems administration at Earlham
+              High-performance computing at Earlham
             </Link>
           </h3>
           <p className="work-meta mt-3">Student systems administrator since February 2025</p>
@@ -269,21 +271,28 @@ export function WorkPage() {
         </figure>
         <div className="space-y-5">
           <p>
-            I administer Linux servers and scientific software for Earlham’s STEM courses and
-            research labs. On Faraday, I set up separate Conda environments for PyTorch and
-            TensorFlow with CUDA 12.4, so students can switch frameworks in Jupyter without
-            dependency conflicts.
+            I administer Linux systems for Earlham’s research labs. On the Faraday
+            GPU cluster, I traced a missing GPU allocation to the way JupyterHub
+            submitted jobs to Slurm. I fixed the batch directive and verified the
+            repair by running a PyTorch CUDA operation on an RTX A5000.
           </p>
           <p>
-            I maintain shared Python 3.13 installations and environment modules on Faraday and
-            Pollock. I also automated wildcard TLS certificate renewal with Certbot, RFC 2136 DNS
-            challenges, and BIND TSIG authentication.
+            I built separate CUDA 12.4 environments for PyTorch and TensorFlow and
+            registered them as Jupyter kernels. Students can switch frameworks
+            without reinstalling dependencies.
           </p>
           <p>
-            On Rossum and Dijkstra, two backup servers, I restored persistent NFS mounts so users
-            could access their home directories after a reboot.
+            I traced Git write failures to an NFS re-export and switched three compute
+            nodes to direct NFS 4.2 mounts. Fresh clones and full Git integrity checks
+            passed on all three. I also tested ten on-demand mounts across three
+            systems so an unavailable file server wouldn’t stall startup.
           </p>
-          <Link href="/sysadmin">My work on Faraday and the department servers</Link>
+          <p>
+            I automated wildcard TLS certificate renewal with Certbot and authenticated
+            RFC 2136 DNS updates. After a GitLab upgrade, I restored Web IDE isolation
+            and verified that editor assets loaded only from the dedicated extension host.
+          </p>
+          <Link href="/sysadmin">GPU scheduling, network storage, and systems administration</Link>
         </div>
       </article>
       <article id="teaching" className="work-entry">

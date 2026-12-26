@@ -9,12 +9,11 @@ export function SysadminPage() {
     <>
       <Link href="/#sysadmin">Back to systems administration overview</Link>
       <h1 className={title}>Systems administration at Earlham</h1>
-      <p className={meta}>Student systems administrator | February 2025-present</p>
-      <p className="mb-6">
-        I maintain <strong>Linux servers, scientific software, and dependencies</strong> that Earlham's
-        STEM students use for courses and research. <strong>Faraday</strong> is the cluster I follow most closely:
-        GPU workloads, Jupyter notebooks, and the environments that make them useful. My focus
-        is software administration, with occasional work on other department machines.
+      <p className={meta}>Student systems administrator since February 2025</p>
+      <p>
+        I maintain Linux systems for STEM courses and research at Earlham College.
+        On Faraday, the college’s GPU cluster, I work across JupyterHub, the Slurm
+        scheduler, and the shared filesystems that students use for code and datasets.
       </p>
       <figure className="my-9">
         <Link href={monitor}>
@@ -31,38 +30,19 @@ export function SysadminPage() {
           resolution.
         </figcaption>
       </figure>
-      <h2 className={heading}>Working environments for students</h2>
+      <h2 className={heading}>Why a GPU notebook started without a GPU</h2>
       <p className="mb-6">
-        I set up separate <strong>PyTorch and TensorFlow Conda environments</strong> with <strong>CUDA 12.4</strong> support and
-        registered them as <strong>Jupyter kernels</strong>. Students can choose the
-        framework they need without putting conflicting dependencies in the same
-        environment.
+        Students could select a GPU profile in JupyterHub, but the job submitted to
+        Slurm was missing the GPU request. I corrected the batch directive, confirmed
+        that the session could see an NVIDIA RTX A5000, and ran a CUDA operation in
+        PyTorch to verify the allocation from inside the notebook.
       </p>
-      <p className="mb-6">
-        I installed shared data-science packages, including pandas, SciPy, scikit-learn, plotting
-        libraries, and notebook widgets. For TensorFlow, I <strong>pinned NumPy below 2.0</strong> to
-        preserve GPU compatibility and documented the repair procedure. I also installed Python
-        <strong>3.13 environments and modulefiles</strong> on Faraday and Pollock.
+      <p>
+        A separate startup failure came from a duplicate BatchSpawner wrapper.
+        JupyterHub was polling the wrong port while waiting for the notebook server.
+        I removed the extra wrapper and verified that a fresh GPU session opened
+        in JupyterLab.
       </p>
-      <h2 className={heading}>Certificates, storage, and maintenance</h2>
-      <ul className="mb-6 list-disc space-y-4 pl-5">
-        <li>
-          <strong>Certificate renewal:</strong> renewed Faraday's TLS certificate in
-          April 2025, then automated wildcard renewal with <strong>Certbot and the RFC 2136 DNS
-          challenge</strong> in October. I configured authenticated DNS updates with <strong>BIND TSIG
-          keys</strong> and tested renewal.
-        </li>
-        <li>
-          <strong>Backup-server mounts:</strong> restored access to shared home
-          directories on <strong>2 servers, Rossum and Dijkstra</strong>, by installing the missing <strong>NFS client</strong>
-          {" "}package, configuring persistent mounts, and mounting the shared filesystem.
-        </li>
-        <li>
-          <strong>Course and lab support:</strong> installed XFCE and Xorg on Faraday 5,
-          completed lab-machine maintenance tasks, and maintained shared software
-          environments.
-        </li>
-      </ul>
       <figure className="my-9">
         <Link href={faraday}>
           <img
@@ -75,32 +55,56 @@ export function SysadminPage() {
           />
         </Link>
         <figcaption className={meta}>
-          Checking the GPUs available to the software environment.
+          Faraday’s GPU status display shows two NVIDIA RTX A5000 GPUs and CUDA 12.4 support.
         </figcaption>
       </figure>
-      <h2 className={heading}>How I started</h2>
+
+      <h2 className={heading}>Tracing Git failures to network storage</h2>
       <p className="mb-6">
-        I trained from February through March 2025, learning the department's systems, Vim, and
-        the Unix shell. My first setup project was a <strong>Debian 12
-        server</strong>: manual networking, <strong>NFS mounts, Apache, Git, and SSH</strong>.
-        Getting that first "Hello, World!" page online was a small but satisfying milestone.
+        Git clones on Faraday failed with a permission error while flushing writes to
+        shared storage. I traced the failure to an NFS re-export. The compute nodes
+        were reaching the filesystem through an intermediary server.
       </p>
       <p className="mb-6">
-        By April, I was handling certificate and Python-module tasks. Since
-        then, I've kept learning through the practical details: a missing package, a
-        mismatched path, or a dependency version that breaks GPU
-        support.
+        I corrected the return route and switched two compute nodes to direct NFS 4.2
+        mounts. I applied the same change to the third node when it came back online.
+        Fresh clones and full Git integrity checks passed on all three. On the final
+        node, I verified all 428 objects in a fresh clone of Imagenette.
       </p>
-      <h2 className={heading}>A separate project: Earlham LibreChat</h2>
+      <p>
+        Across Faraday, Hopper, and Hamilton, I configured ten remote mounts to connect
+        on first access so an unavailable share would no longer hold up boot. I tested
+        reads and writes on all ten and restored persistent access to home directories
+        on two backup servers.
+      </p>
+
+      <h2 className={heading}>Shared environments for machine learning</h2>
       <p className="mb-6">
-        Alongside this work, I'm the primary maintainer of LibreChat for Earlham ITS and
-        the System Administration team. That work covers the
-        student-facing platform, model serving, and developer tools.
+        I built separate CUDA 12.4 environments for PyTorch and TensorFlow and registered
+        them as Jupyter kernels. Students can switch frameworks without rebuilding their
+        software stack. I pinned NumPy below 2.0 in the TensorFlow environment to preserve
+        GPU compatibility and documented the repair procedure.
+      </p>
+      <p>
+        I packaged Python 3.13 as an environment module on Faraday and Pollock. I also
+        restored the shared Ollama installation for research and verified model download
+        and GPU inference inside a Slurm job.
+      </p>
+
+      <h2 className={heading}>Certificate automation and GitLab isolation</h2>
+      <p className="mb-6">
+        My first certificate renewal required manually updating DNS records. I automated
+        wildcard TLS renewal with Certbot and authenticated RFC 2136 DNS updates using
+        BIND TSIG keys, then tested the renewal process.
       </p>
       <p className="mb-6">
-        <Link href="/librechat">
-          How I run LibreChat at Earlham
-        </Link>
+        After a GitLab upgrade, I resolved a Web IDE security warning by restoring
+        separation between the main application and the extension host. I verified
+        that the editor asset loaded from the dedicated host and was no longer
+        served from the application’s origin.
+      </p>
+      <p className="my-9">
+        <Link href="/librechat">How I run GPU inference for Earlham’s LibreChat</Link>
       </p>
       <div className="my-9">
         <Link href="/#sysadmin">Back to systems administration overview</Link>

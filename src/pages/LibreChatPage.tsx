@@ -7,24 +7,17 @@ export function LibreChatPage() {
     <>
       <Link href="/#librechat">Back to LibreChat overview</Link>
       <h1 className={title}>LibreChat for Earlham College ITS</h1>
-      <p className={meta}>
-        Earlham ITS &amp; System Administration team | Primary
-        maintainer | Fall 2025-present
-      </p>
+      <p className={meta}>Primary maintainer since fall 2025</p>
       <p className="mb-6">
-        I collaborate directly with Earlham ITS department and the System Administration team to build Earlham's chat platform, 
-        a custom LibreChat deployment for students. As its primary maintainer, I develop features and run the service, with
-        occasional contributions from two teammates. My work gives students
-        access to online and Earlham-hosted models, isolated coding workspaces, and API
-        keys for their own tools without needing a GPU on their laptop.
+        About 150 people use{" "}
+        <Link href="https://chat.cluster.earlham.edu">Earlham’s LibreChat deployment</Link>{" "}
+        each day. Students sign in with their college account and can run a model with 80 billion
+        parameters from a laptop without a dedicated GPU.
       </p>
-      <p className="mb-6">
-        <Link href="https://chat.cluster.earlham.edu">chat.cluster.earlham.edu</Link> is
-        an <strong>internal beta for Earlham students</strong>, requires <strong>Earlham SSO</strong>, and has about <strong>150 daily users</strong>.
-        Students are sharing it with each other and usage is growing gradually.
-        A move to a domain such as chat.earlham.edu or
-        ai.earlham.edu is expected when the platform is publicly
-        announced (neither is the current address).
+      <p>
+        I work with Earlham ITS and the System Administration team to run the internal beta.
+        My responsibilities span the GPU inference servers, the developer API, and the
+        tools students use inside a chat. Two teammates also contribute.
       </p>
       <figure className="my-9">
         <Link href={librechat}>
@@ -40,121 +33,89 @@ export function LibreChatPage() {
         </figcaption>
       </figure>
 
-      <h2 className={heading}>Local models students can use in their own tools</h2>
+      <h2 className={heading}>Serving large models on four GPUs</h2>
       <p className="mb-6">
-        I built the <strong>Local model API keys</strong> page in LibreChat's account
-        menu. Students can create a key, choose allowed models and an expiry, rename
-        it, or revoke it. The compute runs on Earlham clusters, so their laptop
-        doesn't need a GPU.
+        Loading models from shared storage took anywhere from one to seven minutes. I moved
+        inference from Ollama to llama.cpp and staged the GGUF weights and vision projectors
+        on each node’s local disk. I preloaded Gemma 4 26B and configured idle models to
+        unload when another model needed the memory.
       </p>
       <p className="mb-6">
-        I added an administrator CLI, OpenCode configuration, and a desktop
-        setup video. My supervisor, Porter Libby, and other users tested the key
-        workflow and gave positive feedback on how easy it was to
-        create and manage keys. Use from an external machine was
-        also confirmed.
+        In tests after the migration, a cold request to an 80B model completed in about
+        69 seconds. Switching to Qwen 27B took about 16 seconds.
       </p>
       <p className="mb-6">
-        The system allows <strong>10 keys per user</strong>, with <strong>300 requests per
-        minute and 4 concurrent requests per key</strong>. Secrets are shown once;
-        ownership records contain safe metadata instead of full keys. I added origin
-        checks, browser security headers, and <strong>server-side ownership enforcement</strong>.
+        Each server has two NVIDIA RTX A5000 GPUs. For the two 80B models, I kept the
+        weights in GPU memory and moved the quantized key-value caches to system RAM.
+        A 48/52 split of the model layers across the GPUs left room for compute buffers.
+        Each server handles one request at a time for an 80B model and two for smaller models.
       </p>
-
-      <h2 className={heading}>Workspaces, files, and smaller patches</h2>
-      <p className="mb-6">
-        On <strong>May 31, 2026</strong>, I added sandboxed workspaces for model-written
-        commands and code. My work included file operations, project scanning,
-        CodeGraph, upload import, and authenticated downloads and
-        HTML previews.
-      </p>
-      <p className="mb-6">
-        I isolated users with <strong>separate filesystem identities</strong> and restricted the runner with
-        <strong> no network, a read-only root filesystem, and resource limits</strong>, plus a
-        <strong> 120-second command timeout</strong>. Workspaces have <strong>15 GiB quotas</strong>, usage warnings, and
-        24-hour cleanup. Existing PyTorch and TensorFlow
-        environments are mounted read-only, and project scans exclude .env files.
-      </p>
-      <p className="mb-6">
-        In September, I adopted upstream workspace support where applicable and
-        reduced custom patching, retaining the isolated runner and file controls described in my
-        deployment notes.
-      </p>
-      <ul className="mb-6 list-disc space-y-4 pl-5">
-        <li>
-          <strong>Uploads:</strong> fixed a configuration issue in workspace import and
-          verified it with a roughly 35 MB video.
-        </li>
-        <li>
-          <strong>Private files:</strong> tested owner downloads and rejection of
-          anonymous and other-user access.
-        </li>
-        <li>
-          <strong>PDFs:</strong> added layout-aware extraction with <strong>anymd</strong> and
-          scanned-document <strong>OCR with Tesseract</strong> inside private workspaces, then removed
-          the older parser patch.
-        </li>
-      </ul>
-
-      <h2 className={heading}>Making local inference fit the machines</h2>
-      <p className="mb-6">
-        After Porter told me about additional compute nodes and GPUs in August, I made a
-        major inference update in September. I migrated from Ollama to native{" "}
-        <strong>llama.cpp</strong> and removed redundant inference services. On{" "}
-        <strong>October 9</strong>, I updated llama.cpp again.
-      </p>
-      <ul className="mb-6 list-disc space-y-4 pl-5">
-        <li>
-          <strong>Loading:</strong> staged <strong>GGUF models and vision projectors</strong> on each
-          node's local disk, preloaded Gemma 4 26B at startup, and kept loaded models
-          warm between requests.
-        </li>
-        <li>
-          <strong>Routing:</strong> ran separate inference servers on <strong>2 Linux nodes</strong>, f4 and f5,
-          using <strong>4 NVIDIA A5000 GPUs</strong> in total. <strong>Replica load balancing
-          and failover</strong> distribute requests and retry when a replica
-          fails. Each node keeps one model loaded; the router waits for active requests
-          to finish before unloading an idle model to make room.
-        </li>
-        <li>
-          <strong>Memory:</strong> kept model layers in <strong>VRAM</strong>. For the two <strong>80B models</strong>, I
-          moved <strong>q8 context caches to RAM</strong> and used a <strong>48%/52% GPU split</strong> to leave room for
-          compute buffers. Larger models use one concurrent slot; others use two.
-        </li>
-        <li>
-          <strong>Conversation overhead:</strong> used LFM 2.5 8B for local chat titles
-          and enabled native context compaction to reduce processing of accumulated
-          history.
-        </li>
-      </ul>
-      <p className="mb-6">
-        This work taught me to consider model weights, context caches, and concurrency
-        together. A model loading successfully is only the first check; it also needs room to
-        answer.
+      <p>
+        I put LiteLLM in front of both servers for load balancing and failover. I sent
+        eight requests in parallel and confirmed that each server handled four. I then
+        verified that requests still completed with one server unavailable.
       </p>
 
-      <h2 className={heading}>Upgrades I can recover from</h2>
+      <h2 className={heading}>An OpenAI-compatible API for students</h2>
       <p className="mb-6">
-        I upgraded LibreChat to 0.8.8-rc4 and removed obsolete compatibility patches.
-        After backing up <strong>MongoDB</strong>, I resolved a unique-message-index failure by removing{" "}
-        <strong>27 stale unfinished duplicates</strong> while preserving completed
-        messages.
+        I built a page in LibreChat where students can issue API keys, choose which models
+        each key can access, set expiration dates, and revoke access. I added an
+        administrator CLI and verified the full workflow by connecting OpenCode from a
+        separate machine.
+      </p>
+      <p>
+        The service displays each secret once and verifies ownership on the server.
+        Each account can have ten keys. Each key allows up to 300 requests per minute
+        and four concurrent requests. I documented the setup in a written guide and
+        a short desktop walkthrough.
+      </p>
+
+      <h2 className={heading}>Private workspaces for coding agents</h2>
+      <p className="mb-6">
+        I restored tool calling for local models and built a workspace where agents can
+        edit files and execute code in Conda environments. Each user gets a separate
+        filesystem identity and 15 GiB of storage. The runner has no network access,
+        mounts system files and shared ML environments read-only, and stops commands
+        after 120 seconds. Temporary workspaces expire after 24 hours.
       </p>
       <p className="mb-6">
-        I created a core backup covering databases, user files,
-        images, and deployment configuration, and <strong>tested database
-        recovery in isolated containers</strong>. In
-        September, I reduced the main runtime patch from{" "}
-        <strong>688 to 582 lines</strong> at that stage and checked attachment behavior
-        across <strong>3,712 cases</strong>.
+        I added layout-aware PDF extraction and Tesseract OCR to the workspace’s Model
+        Context Protocol (MCP) tools. I tested file access from the owner’s account,
+        another account, and an anonymous session. Only the owner could read the files.
       </p>
+      <p>
+        I also integrated retrieval-augmented generation with Ollama embeddings and
+        connected web search to Firecrawl. Students can choose which tools to enable
+        and share saved agents with individuals or groups.
+      </p>
+
+      <h2 className={heading}>Long conversations and usage costs</h2>
       <p className="mb-6">
-        I also maintain the <strong>$3 per-user daily online-model budget</strong> and pricing
-        logic, configured a shared coding team with restrictions on
-        expensive child models, and migrated four private agents to the newer
-        permissions system. I replaced failing search with Firecrawl
-        while preserving web fetch, and documented scoped deployment, verification, and
-        rollback procedures.
+        I expanded local context windows to as many as 131,072 tokens and enabled
+        automatic conversation compaction. On hosted models, I fixed a budgeting error
+        that could leave only a few thousand tokens for input when a user requested a
+        long reply.
+      </p>
+      <p>
+        I built a live indicator for the $3 daily hosted-model budget. I corrected
+        estimates for requests above 64,000 output tokens and fixed pricing for
+        lower-cost model variants. Testing also exposed gaps in how simultaneous
+        requests count toward the limit. Local models remain available without charge.
+      </p>
+
+      <h2 className={heading}>Upgrades and recovery</h2>
+      <p className="mb-6">
+        Before upgrading LibreChat, I backed up the databases, user files, and deployment
+        configuration, then restored the databases in isolated containers. During the
+        migration, I resolved a MongoDB unique-index failure by removing 27 stale
+        duplicates while preserving completed messages. I migrated four private agents
+        to the new permissions system and checked attachment handling across 3,712 cases.
+      </p>
+      <p>
+        I deployed the LibreChat Admin Panel as a separate Docker Compose project.
+        I verified its health and reached the Microsoft sign-in page without changing
+        the eight running LibreChat containers. End-to-end sign-in still needs
+        verification on the campus network.
       </p>
 
       <p className="my-9">
